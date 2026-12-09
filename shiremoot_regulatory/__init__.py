@@ -14,7 +14,9 @@ https://github.com/karansehgal7/shiremoot for programme context.
 Author: Karan Sehgal, Canterbury, Kent, United Kingdom.
 """
 
-__version__ = "0.0.1-scaffold"
-__author__ = "Karan Sehgal"
-__email__ = "K.Sehgal@kent.ac.uk"
-__all__ = ["__version__", "__author__", "__email__"]
+from __future__ import annotations
+
+__version__: str = "0.0.1.dev0"
+__author__: str = "Karan Sehgal"
+__email__: str = "K.Sehgal@kent.ac.uk"
+__all__: list[str] = ["__author__", "__email__", "__version__"]

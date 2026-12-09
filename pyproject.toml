@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shiremoot-regulatory"
-version = "0.0.1-scaffold"
+version = "0.0.1.dev0"
 description = "Shiremoot Regulatory (Pillar B) — Memory-as-a-Model distillation and deduplicated RAG with GRPO over PRA / FCA / EBA / BoE regulatory corpora"
 readme = "README.md"
 requires-python = ">=3.11"
