@@ -1,154 +1,130 @@
 # Shiremoot Regulatory
 
-> **Shiremoot Regulatory** is the second sub-product in the Shiremoot research family. Its scope is Pillar B of the four-pillar architecture — Memory-as-a-Model distillation and deduplicated retrieval augmented generation with Group Relative Policy Optimisation over the Prudential Regulation Authority, Financial Conduct Authority, European Banking Authority, and Bank of England regulatory corpora.
+**Second sub-product of the Shiremoot family.** Deduplicated regulatory RAG with
+tier-aware audit-invariant reward GRPO over the Prudential Regulation Authority,
+Financial Conduct Authority, European Banking Authority, and Bank of England
+regulatory corpora.
 
-**Author:** Karan Sehgal — Canterbury, Kent, United Kingdom — `K.Sehgal@kent.ac.uk`.
-**Licence:** Proprietary — see [`LICENSE`](LICENSE). © Karan Sehgal 2026. All rights reserved. Patent pending.
+> **Status**: scaffold. The seven submodules below are namespace-reserved at
+> Priority #4; each is populated at the R-slice listed in the roadmap.
 
-**Family landing page:** [`karansehgal7/shiremoot`](https://github.com/karansehgal7/shiremoot) — the Shiremoot research programme umbrella, with full family overview, publication ladder, and research-programme roadmap.
+> **Naming note**: this sub-product used to be called "Pillar B of Shiremoot" in
+> earlier roadmap drafts. That label is retired to avoid collision with
+> "Pillar B" inside the Shielded Q-MDP methods paper (arXiv), which refers to
+> the Conformal gating layer of the Shiremoot Finance controller. Family-level
+> members are now called sub-products; paper-internal structural labels are
+> scoped to each paper. See `docs/naming_conventions.md`.
 
-**Previous sub-product:** [`karansehgal7/shiremoot-finance`](https://github.com/karansehgal7/shiremoot-finance) — Pillar A, shielded Q-MDP controller (release `v1.0.0-slice10`, methods paper arXiv preprint pending moderation announcement).
+## Programme context
 
----
+Shiremoot Regulatory is the second sub-product in a research programme that
+operationalises Bank of England / PRA model risk compliance (SS1/23) and
+adjacent UK and EU financial regulation through verifiable AI governance
+primitives. The first sub-product, Shiremoot Finance
+(https://github.com/karansehgal7/shiremoot-finance), ships a Shielded Q-MDP
+controller with a four-layer gate (point-score, lower-bound, entropy handback,
+tail-risk floor) and a conformal regulatory gate, released under the
+arXiv-submitted methods paper "A Shielded Q-MDP Controller with Verifiable
+Audit Invariants for Partially Observable Decision Systems under PRA SS1/23".
 
-## Status
+Shiremoot Regulatory supplies the second pillar of that programme: the
+retrieval and reasoning layer that ingests the regulatory corpus and makes it
+addressable by the shielded controller under the same audit-invariant
+constraints.
 
-**Scope session pending.** This repository is scaffolded as the second sub-product in the Shiremoot family; the proper scope session — covering MeMo library stack decision, regulatory corpus source selection, GRPO training infrastructure choice, sub-slice carving, and initial module layout plan — is the next workstream.
+## Research question
 
-Until the scope session lands and the first implementation commit is pushed, this repository contains only the scaffold structure: licence and notice files, package skeleton, CI workflow, and a single sanity test to establish continuous integration green from day one.
+How can a dense retrieval and generation system over fragmented multi-jurisdiction
+regulatory corpora be trained under Group Relative Policy Optimisation with a
+tier-aware reward function that preserves citation provenance, and how does
+that system compare against Memory-as-a-Model (Quek et al 2026) on accuracy,
+noise robustness, and auditable attribution?
 
----
+## Architecture
 
-## Research questions
+The production system is dense RAG with an MMR reranker, trained via GRPO with
+a four-component reward (citation accuracy strict and fuzzy, NLI-based
+faithfulness, hallucination penalty, tier-aware weighting). The tier-aware
+component mirrors the Shielded Q-MDP four-layer gate structure on the
+regulatory side, with materiality tiers CRITICAL, MATERIAL, MODERATE, and
+IMMATERIAL mapping to rule-breach-implying, guidance-affecting, informational,
+and procedural answer classes respectively.
 
-The two Pillar B research questions this sub-product will address:
+A MeMo research comparator arm runs alongside the production system,
+measuring whether distillation into a Memory model rivals real-time retrieval
+on the three axes above. The MeMo arm is pinned at `arunv3rma/MeMo` commit
+`a679d322cf7723185f14603a67595bf0bdf98c69` (2026-05-21). See
+`docs/memo_scan_landed.md` for the full scan verdict and why MeMo was demoted
+from pre-scan primary mechanism to post-scan research comparator.
 
-- **Q3 — RAG citation faithfulness.** Under what retrieval-citation-faithfulness guarantees can a retrieval-augmented language model system be operated inside a PRA-regulated model inventory?
-- **Q4 — GRPO auditability.** Does a Group Relative Policy Optimisation objective improve auditability compared with supervised fine-tuning on the same corpus?
-
----
-
-## Regulatory framing
-
-Shiremoot Regulatory is engineered against the supervisory frameworks that currently shape the retrieval-augmented and language-model components of agentic AI in UK regulated finance.
-
-| Framework | Role in this sub-product |
-|---|---|
-| **PRA FS2/24** — Feedback Statement on AI and ML | Primary anchor for regulator-supervised retrieval-augmented language-model deployments |
-| **FCA AI principles** | Secondary anchor on the conduct-regulatory surface of AI in UK financial services |
-| **PRA DP5/22** — Discussion Paper on AI model risk | Contextualising discussion |
-| **BoE / FCA Artificial Intelligence in UK Financial Services 2026** | Sector-wide adoption pattern reference |
-
-The shared six-finding ACCA/CA compliance baseline inherited from the Shiremoot programme applies in full. See the Shiremoot Finance repository's [`docs/research_scope.md`](https://github.com/karansehgal7/shiremoot-finance/blob/main/docs/research_scope.md) §5 for the baseline specification; this repository will add Pillar B-specific compliance assertions once the scope session locks the module layout.
-
----
-
-## Methodological anchor
-
-**MeMo (Memory-as-a-Model).** The primary methodological anchor is Mu et al., *Memory-as-a-Model*, arXiv:2605.15156 — a technique for distilling a finite curated corpus into a parameterised memory model. The Shiremoot Regulatory scope session will decide whether to build on the direct reference implementation, build on a downstream derivative, or defer to a dense-RAG baseline with a maximal marginal relevance reranker, pending the outcome of a prior-art landscape scan (planned as a separate micro-slice between scope and implementation).
-
-**GRPO (Group Relative Policy Optimisation).** The secondary methodological anchor is Shao et al., *Group Relative Policy Optimisation* — a reinforcement learning from verifiable reward technique used in place of supervised fine-tuning for auditability-critical decision paths.
-
----
-
-## Repository structure
+## Package layout
 
 ```
-shiremoot-regulatory/
-├── shiremoot_regulatory/          # Python package
-│   └── __init__.py                # package marker + version
-├── tests/                         # test suite
-│   ├── __init__.py
-│   └── test_scaffold.py           # scaffold sanity test
-├── docs/                          # documentation
-│   └── README.md                  # scope session output lands here
-├── pinkmate/                      # pinkmate-agentic-gtm pinned submodule
-├── .github/
-│   └── workflows/
-│       └── ci.yml                 # pytest + ruff + mypy on push/PR
-├── pyproject.toml                 # package metadata + build config
-├── README.md                      # this file
-├── LICENSE                        # proprietary licence
-├── NOTICE.md                      # reserved-rights notice
-├── PATENTS.md                     # patent reservation statement
-└── .gitignore
+shiremoot_regulatory/
+  corpora/        R1  per-source corpus harvesters (PRA / FCA / EBA / BoE)
+  extraction/     R2  PDF and HTML to markdown normalisation
+  retrieval/      R3  dense RAG baseline with MMR reranker
+  memo/           R7  MeMo research comparator arm (NOT production)
+  rewards/        R6  tier-aware audit-invariant reward functions
+  training/       R5  GRPO training loop wrappers (TRL + vLLM + PEFT LoRA)
+  evaluation/     R4  benchmark loader and metric aggregation
+  utils/              rate limiting, structured logging, reproducibility
 ```
 
-The package namespace is `shiremoot_regulatory`; module structure crystallises after the Priority #3 scope session.
+## R-slice roadmap
 
----
+| Slice | Scope | Dependency |
+|-------|-------|------------|
+| R1 | Corpus harvesters per source, rate limiter, snapshot manifest, per-source feasibility probe | — |
+| R2 | Corpus normalisation — PDF to markdown, HTML to markdown, dedup, metadata enrichment | R1 |
+| R3 | Dense RAG baseline — chunking, embeddings, FAISS index, MMR reranker, retrieve API | R2 |
+| R4 | Benchmark construction — hand-authored seed, LLM-assisted expansion with human review, metrics | R2 |
+| R5 | GRPO training loop — TRL integration, LoRA setup, placeholder citation reward, convergence test | R3, R4 |
+| R6 | Reward refinement — citation strict and fuzzy, NLI faithfulness, hallucination penalty, tier-aware weighting | R5 |
+| R7 | MeMo comparator arm — pinned at `arunv3rma/MeMo@a679d322`, measured vs baseline | R6, MeMo scan |
+| R8 | Ablation suite, publication-grade run, paper writing | R7 |
+| R9 | Conditional — Provenance-Tagged MeMo micro-paper if prior-art check clears | R7 |
 
-## Installation (scaffold)
+See `docs/research_scope.md` for per-slice detail and `docs/reward_design.md`
+for the R6 tier-invariant hypothesis.
 
-This section documents installation at scaffold maturity; implementation-specific installation instructions arrive with the first working module.
+## Installation
 
-### Prerequisites
-- Python 3.11 or later
-- Git with submodule support
-- Access to the PinkMate submodule via git credentials (private)
-
-### Clone with submodule
 ```bash
-git clone --recurse-submodules git@github.com:karansehgal7/shiremoot-regulatory.git
-cd shiremoot-regulatory
+# Development
+pip install -e ".[dev,corpora,retrieval]"
+
+# Training (R5 onward)
+pip install -e ".[dev,corpora,retrieval,train]"
+
+# With MeMo comparator arm (R7)
+pip install -e ".[dev,corpora,retrieval,train,memo]"
+# Then clone and pin MeMo itself out-of-tree:
+git clone https://github.com/arunv3rma/MeMo
+cd MeMo && git checkout a679d322cf7723185f14603a67595bf0bdf98c69
+pip install -r memo_requirements.txt
 ```
 
-If the repository was cloned without `--recurse-submodules`:
-```bash
-git submodule init
-git submodule update
-```
+## Compute tiers
 
-### Install
-```bash
-pip install -e .
-```
+Development on a Windows gaming laptop covers R1 through R4 (I/O, CPU, and
+embedding generation workloads). An Alienware RTX GeForce 5050 Laptop with
+8 GB VRAM covers the R5 GRPO convergence smoke test on Qwen2.5-0.5B with
+LoRA. Proper T1 training on Qwen2.5-1.5B runs on rented cloud GPU (Lambda
+Labs L40S or equivalent, ~$30-80 per run). T2 publication-grade training on
+Qwen2.5-7B runs on rented cloud (2-4x A100 80GB or 1-2x H100, ~$200-500 per
+run).
 
-### Run tests
-```bash
-pytest -v
-```
+## Licence
 
-At scaffold maturity, the test suite contains a single passing sanity test. Implementation-specific tests arrive with the first module commit.
+Proprietary. © Karan Sehgal 2026, all rights reserved. Patent pending. UK IPO
+filing reserved. This repository is public for RAEng Route 4 assessors,
+Royal Society Global Talent reviewers, PhD supervisors, and IEEE / journal
+reviewer verification — not an open-source grant. No MIT, Apache, BSD, CC-BY,
+or GPL variant is in play for this repository. External contributions are not
+accepted on core modules, preserving sole technical authorship for programme
+evidence.
 
----
+## Citation
 
-## Place in the Shiremoot research family
-
-| Sub-product | Scope | Status |
-|---|---|---|
-| Shiremoot Finance | Pillar A — shielded Q-MDP policy control | ✅ Shipped |
-| **Shiremoot Regulatory** *(this repository)* | Pillar B — MeMo + deduplicated RAG + GRPO | ⚡ Scaffold; scope session next |
-| Shiremoot Fairness | Pillar C.1 — AIF360-grade fairness audit | ⏸ Planned |
-| Shiremoot Stress | Pillar C.2 — WGAN-GP crisis-regime stress testing | ⏸ Planned |
-| Shiremoot Cyber | CP16/22 operational resilience + sovereign open-weight distillation | ⏸ Planned |
-| Shiremoot Treasury | Pillar D — FRN-mapped constrained liquidity optimisation | ⏸ Planned |
-| Shiremoot Forecasting | Tiered time-series governance under SS1/23 | ⏸ Planned |
-| Shiremoot Advisory | BoE / PRA / FCA regulatory consulting engagement framework | ⏸ Planned |
-
-See [`karansehgal7/shiremoot`](https://github.com/karansehgal7/shiremoot) for the full programme context, dependency graph between sub-products, and publication ladder.
-
----
-
-## Contributing
-
-External contributions to the `shiremoot_regulatory/` core modules are not accepted. This repository is sole-independent-contribution research evidence. Contributions to tests, documentation, and scripts may be accepted at the discretion of the maintainer under a signed Contributor Licence Agreement.
-
----
-
-## Research-contribution framing
-
-The Shiremoot programme is sole-authored research by Karan Sehgal. Each sub-product repository is structured as a sole-independent-contribution research artefact — external contributions to core modules are not accepted, and each repository carries its own research-programme narrative for independent reviewer verification. The programme's public artefacts are maintained for independent academic verification by peer reviewers at the venues to which papers in the programme are submitted, including NeurIPS Safe ML workshops, IEEE IJCNN, IEEE TNNLS, IEEE TAI, ACM FAccT, and related trust, safety, and governance venues.
-
----
-
-## Correspondence
-
-**Karan Sehgal** — Canterbury, Kent, United Kingdom.
-Correspondence: `K.Sehgal@kent.ac.uk`.
-
-For commercial licensing, evaluation access under non-disclosure agreement, or regulatory consulting engagements, contact the author directly.
-
----
-
-*Shiremoot Regulatory brings the same institutional lineage — the pre-Norman county assembly where Crown law, tax, and justice were administered by a named supervisor with a record another body could later re-examine — to the regulatory retrieval and verifiable reasoning surface of agentic AI in PRA-supervised finance.*
+See `CITATION.cff`.
