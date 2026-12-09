@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shiremoot-regulatory"
+version = "0.0.1-scaffold"
+description = "Shiremoot Regulatory (Pillar B) — Memory-as-a-Model distillation and deduplicated RAG with GRPO over PRA / FCA / EBA / BoE regulatory corpora"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Karan Sehgal", email = "K.Sehgal@kent.ac.uk" }
+]
+keywords = [
+    "shiremoot",
+    "shiremoot-regulatory",
+    "regulatory-rag",
+    "memory-as-a-model",
+    "grpo",
+    "verifiable-reasoning",
+    "pra-fs2-24",
+    "pra-dp5-22",
+    "fca-ai-principles",
+    "boe",
+    "model-risk-management",
+]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Science/Research",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Dependency pins land after the Priority #3 scope session locks the MeMo library stack,
+# regulatory corpus loader choice, and GRPO training infrastructure.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/karansehgal7/shiremoot-regulatory"
+Family = "https://github.com/karansehgal7/shiremoot"
+"Shiremoot Finance" = "https://github.com/karansehgal7/shiremoot-finance"
+Issues = "https://github.com/karansehgal7/shiremoot-regulatory/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shiremoot_regulatory*"]
+exclude = ["tests*", "docs*", "pinkmate*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+]
+
+[tool.coverage.run]
+source = ["shiremoot_regulatory"]
+omit = ["tests/*", "pinkmate/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["pinkmate", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM"]
+ignore = ["E501"]  # handled by line-length
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+exclude = ["pinkmate", "tests", "build", "dist"]

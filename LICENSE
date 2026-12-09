@@ -1,0 +1,66 @@
+Shiremoot Regulatory — Proprietary Licence
+===========================================
+
+Copyright (c) 2026 Karan Sehgal. All rights reserved.
+
+This repository is the second sub-product in the Shiremoot research
+programme. Scope: Pillar B of the four-pillar architecture — Memory-as-a-
+Model distillation and deduplicated retrieval augmented generation with
+Group Relative Policy Optimisation over the Prudential Regulation
+Authority, Financial Conduct Authority, European Banking Authority, and
+Bank of England regulatory corpora.
+
+TERMS FOR THIS REPOSITORY
+--------------------------
+
+1. Public visibility of this repository does NOT grant any licence,
+   right, or permission to use, copy, modify, distribute, sublicense,
+   or create derivative works of any part of its contents, including
+   source code, documentation, test fixtures, and bibliographic data.
+
+2. This repository and its sibling sub-product repositories in the
+   Shiremoot research family are maintained as public research
+   artefacts for the following purposes only:
+
+   (a) Verification by peer reviewers at NeurIPS Safe ML workshops,
+       IEEE IJCNN, IEEE TNNLS, IEEE TAI, ACM FAccT, arXiv moderation,
+       and related academic venues to which papers in the programme
+       are submitted.
+
+   (b) Verification by academic supervisors, evaluators, and endorsement
+       assessors in connection with the author's academic and research
+       applications.
+
+3. The name "Shiremoot Regulatory" and all other Shiremoot sub-product
+   names (Shiremoot Finance, Shiremoot Fairness, Shiremoot Stress,
+   Shiremoot Cyber, Shiremoot Treasury, Shiremoot Forecasting,
+   Shiremoot Advisory, Shiremoot Climate, Shiremoot Core, and any
+   derivative names) are reserved by the author pending UK Intellectual
+   Property Office trade mark filing.
+
+4. All methods, systems, protocols, and architectures described in this
+   repository are subject to a reserved patent filing path specific to
+   Pillar B subject matter — Memory-as-a-Model distillation protocols,
+   deduplicated retrieval with citation-faithfulness guarantees, and
+   Group Relative Policy Optimisation training objectives for
+   regulator-supervised language-model systems. See PATENTS.md.
+
+5. External contributions to the shiremoot_regulatory/ core modules
+   are not accepted. Contributions to tests, documentation, and scripts
+   may be accepted at the discretion of the maintainer under a signed
+   Contributor Licence Agreement.
+
+6. For commercial licensing, evaluation access under non-disclosure
+   agreement, or regulatory consulting engagements, contact the author
+   at K.Sehgal@kent.ac.uk.
+
+NO WARRANTY
+-----------
+
+THE CONTENT OF THIS REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE CONTENT OF
+THIS REPOSITORY OR THE USE OR OTHER DEALINGS IN THE CONTENT.

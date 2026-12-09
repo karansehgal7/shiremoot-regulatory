@@ -1,0 +1,53 @@
+name: ci
+
+# Continuous integration for Shiremoot Regulatory.
+#
+# Runs on every push to main and every pull request targeting main.
+# The scaffold CI exercises pytest + ruff + mypy on the scaffold package;
+# coverage gates will tighten once implementation lands after the Priority #3
+# scope session.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold-checks:
+    name: Collect + run pytest (scaffold accepts no-tests)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository (with submodules)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Install package with dev extras
+        run: pip install -e ".[dev]"
+
+      - name: Run ruff lint
+        run: ruff check shiremoot_regulatory tests
+
+      - name: Run ruff format check
+        run: ruff format --check shiremoot_regulatory tests
+
+      - name: Run mypy static type check
+        run: mypy shiremoot_regulatory
+        continue-on-error: false
+
+      - name: Run pytest with coverage
+        run: pytest --cov=shiremoot_regulatory --cov-report=term-missing
