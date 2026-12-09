@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Shiremoot Regulatory: Deduplicated Regulatory RAG with Tier-Aware Audit-Invariant Reward GRPO"
+authors:
+  - family-names: "Sehgal"
+    given-names: "Karan"
+    email: "K.Sehgal@kent.ac.uk"
+    affiliation: "Kent Business School (alumnus), University of Kent, Canterbury, Kent, United Kingdom"
+version: "0.0.2.dev0"
+date-released: 2026-12-09
+url: "https://github.com/karansehgal7/shiremoot-regulatory"
+repository-code: "https://github.com/karansehgal7/shiremoot-regulatory"
+license-url: "https://github.com/karansehgal7/shiremoot-regulatory/blob/main/LICENSE"
+keywords:
+  - "regulatory-ai"
+  - "audit-invariant"
+  - "retrieval-augmented-generation"
+  - "memory-as-a-model"
+  - "grpo"
+  - "pra-ss1-23"
+  - "fca"
+  - "eba"
+  - "bank-of-england"
+abstract: >-
+  Second sub-product of the Shiremoot research programme. Deduplicated
+  regulatory RAG with tier-aware audit-invariant reward Group Relative Policy
+  Optimisation over the Prudential Regulation Authority, Financial Conduct
+  Authority, European Banking Authority, and Bank of England regulatory
+  corpora, paired with a MeMo (Memory as a Model) research comparator arm.
+preferred-citation:
+  type: software
+  title: "Shiremoot Regulatory: Deduplicated Regulatory RAG with Tier-Aware Audit-Invariant Reward GRPO"
+  authors:
+    - family-names: "Sehgal"
+      given-names: "Karan"
+      email: "K.Sehgal@kent.ac.uk"
+  year: 2026
+  url: "https://github.com/karansehgal7/shiremoot-regulatory"
