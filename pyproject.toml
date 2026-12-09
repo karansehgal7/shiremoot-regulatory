@@ -7,7 +7,7 @@ name = "shiremoot-regulatory"
 version = "0.0.2.dev0"
 description = "Deduplicated regulatory RAG with tier-aware audit-invariant reward GRPO over PRA/FCA/EBA/BoE corpora (second sub-product of the Shiremoot family)"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = {text = "Proprietary"}
 authors = [
     {name = "Karan Sehgal", email = "K.Sehgal@kent.ac.uk"},
@@ -28,6 +28,7 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "License :: Other/Proprietary License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -109,14 +110,14 @@ exclude = ["tests*", "docs*", "pinkmate*", "build*", "dist*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py310"
 exclude = ["pinkmate", ".venv", "build", "dist"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "PTH"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.10"
 strict = true
 exclude = ["pinkmate", "tests", "build", "dist"]
 

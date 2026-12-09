@@ -21,7 +21,7 @@ def test_package_version_is_scaffold_string() -> None:
     """The scaffold version advertises its pre-implementation status explicitly."""
     import shiremoot_regulatory
 
-    assert shiremoot_regulatory.__version__ == "0.0.1.dev0"
+    assert shiremoot_regulatory.__version__ == "0.0.2.dev0"
 
 
 def test_package_author_metadata_present() -> None:
