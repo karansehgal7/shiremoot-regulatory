@@ -88,14 +88,38 @@ If H-R6 rejects the null, the tier-aware invariant is confirmed and used in
 the R8 publication run. If H-R6 fails to reject, the invariant is reported
 as a negative result in the paper. Either outcome is reviewer-legitimate.
 
-## PT-MeMo reward (R9 candidate)
+## PT-MeMo reward (R9, conditional-go)
 
-If R9 proceeds, the MeMo Memory model is trained via GRPO with the same four-
-component reward above, applied to the Memory model's answers to Executive
-sub-queries. The source identifiers retained by the modified reflection QA
-synthesis provide the ground truth for the citation accuracy components.
+The PT-MeMo Memory model is first trained with supervised Active-Indexing-style
+data (the established baseline; see `docs/pt_memo_scan_landed.md`), then
+trained with GRPO using the reward below. Three design choices separate this
+reward from published citation-reward work, all of which assumes the sources
+are in the model's prompt.
 
-The hypothesis for PT-MeMo: provenance-tagged reflection QA synthesis plus
-citation-rewarded GRPO on the Memory model recovers citation coverage to
-within 10 percentage points of the dense RAG baseline, while retaining MeMo's
-noise robustness advantage.
+**Privileged verifier.** The policy (the Memory model) answers from its
+weights alone. The reward function has full access to the section-indexed
+corpus from R2. It checks that every cited identifier exists, then runs the
+NLI judge of Component 2 against the cited section's actual text. A citation
+earns reward only if the section exists and entails the claim, which closes
+the main reward-hacking route (plausible-looking but non-supporting
+identifiers).
+
+**Hierarchical partial credit.** Regulatory identifiers form a tree
+(source → document → version → section). The fuzzy citation component awards
+credit by tree distance: correct section 1.0; correct document, wrong
+section, partial; correct source only, small; nonexistent identifier, a
+penalty. Exact weights are calibrated in the feasibility run.
+
+**Abstention.** The Memory model is rewarded for answering "no source in
+memory" on questions whose support is absent from its training corpus. This
+targets the high unanswerable-question hallucination observed in the small-scale
+MeMo reproduction. An abstaining Memory model hands the sub-query back to the
+dense RAG path: the regulatory analogue of the Shielded Q-MDP entropy
+handback. Abstention rewards follow the refusal reward in Ground-GRPO
+(arXiv:2506.15522), which PT-MeMo cites as prior art.
+
+The tier-aware weighting of Component 4 applies unchanged: CRITICAL answers
+require a strict citation to score at all.
+
+The falsifiable hypotheses H-R9.1 to H-R9.4 are specified in
+`docs/pt_memo_scan_landed.md`.

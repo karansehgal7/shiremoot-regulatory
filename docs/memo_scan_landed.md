@@ -155,7 +155,7 @@ to R7.
 
 ## PT-MeMo (R9 conditional)
 
-See `docs/reward_design.md` for the Provenance-Tagged MeMo micro-paper
-hypothesis. The provenance gap MeMo's impact statement concedes is exactly
-the gap this programme has a reward function to close. Prior-art check and
-feasibility probe required before claiming novelty.
+The prior-art check for the Provenance-Tagged MeMo hypothesis landed on
+13 December 2026 with verdict SCAN-OVERLAP and a reframed, narrower claim.
+See `docs/pt_memo_scan_landed.md` for the inventory, the reframe, and the
+falsifiable hypotheses, and `docs/reward_design.md` for the reward design.

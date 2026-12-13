@@ -83,7 +83,7 @@ shiremoot_regulatory/
 | R6 | Reward refinement — citation strict and fuzzy, NLI faithfulness, hallucination penalty, tier-aware weighting | R5 |
 | R7 | MeMo comparator arm — pinned at `arunv3rma/MeMo@a679d322`, measured vs baseline | R6, MeMo scan |
 | R8 | Ablation suite, publication-grade run, paper writing | R7 |
-| R9 | Conditional — Provenance-Tagged MeMo micro-paper if prior-art check clears | R7 |
+| R9 | Conditional-go — Provenance-Tagged MeMo micro-paper; prior-art gate passed with reframe, feasibility gate open | R2, R7 |
 
 See `docs/research_scope.md` for per-slice detail and `docs/reward_design.md`
 for the R6 tier-invariant hypothesis.
