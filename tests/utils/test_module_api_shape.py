@@ -22,6 +22,4 @@ def test_module_api_shape() -> None:
     assert hasattr(subject, "__all__")
     assert isinstance(subject.__all__, list)
     # At R-slice cross-cutting: assert expected public symbols are exported.
-    raise NotImplementedError(
-        "populated at R-slice cross-cutting"
-    )
+    raise NotImplementedError("populated at R-slice cross-cutting")

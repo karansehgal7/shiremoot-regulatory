@@ -1,6 +1,6 @@
 """Shiremoot Regulatory — memo module.
 
-Scope: MeMo research comparator arm — NOT the production path. See docs/memo_scan_landed.md..
+Scope: MeMo research comparator arm — NOT the production path. See docs/memo_scan_landed.md.
 
 Populated at R-slice R7.
 
