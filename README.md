@@ -27,7 +27,7 @@ tail-risk floor) and a conformal regulatory gate, released under the
 arXiv-submitted methods paper "A Shielded Q-MDP Controller with Verifiable
 Audit Invariants for Partially Observable Decision Systems under PRA SS1/23".
 
-Shiremoot Regulatory supplies the second pillar of that programme: the
+Shiremoot Regulatory supplies the second component of that programme: the
 retrieval and reasoning layer that ingests the regulatory corpus and makes it
 addressable by the shielded controller under the same audit-invariant
 constraints.
