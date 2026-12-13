@@ -57,8 +57,17 @@ documents from EBA go through tesseract OCR with confidence telemetry logged
 per document. HTML goes through BeautifulSoup and markdownify. A near-duplicate
 dedup pass removes repeated boilerplate using shingling and minhash.
 
+Section-identifier preservation is a hard requirement. Every extracted chunk
+carries a hierarchical source identifier of the form
+`<source>/<document>/<version>/<section>` (e.g. `pra/ss1-23/v2023-05/2.4`),
+so that citations can be generated, verified, and scored at section level
+rather than document level. This requirement exists because R9 (below) and
+the R6 citation reward both depend on it; retrofitting identifiers after R2
+would force a full re-extraction.
+
 Deliverables: `shiremoot_regulatory/extraction/{pdf,html,dedup}.py` with
-quality telemetry logged to the manifest extension.
+quality telemetry logged to the manifest extension, and a section-ID schema
+documented alongside the extraction code.
 
 ### R3 — dense RAG baseline (~1 week)
 
@@ -113,19 +122,32 @@ the Shiremoot Regulatory methods paper, sole-authored Karan Sehgal, Kent
 Business School, K.Sehgal@kent.ac.uk, per the author convention locked on
 the Shielded Q-MDP paper.
 
-### R9 — PT-MeMo micro-paper (conditional)
+### R9 — PT-MeMo micro-paper (conditional-go)
 
-Conditional on (a) prior-art scan ruling out Self-RAG, Attributed QA, RARR,
-CiteFix, SearChain, MemGPT, MemoryBank, and Cartridges combinations at this
-exact point in the design space, and (b) small-scale feasibility probe on a
-100-doc PRA subcorpus confirming citation accuracy is learnable at
-Qwen2.5-0.5B scale.
+**Gate 1, prior art: passed with reframe (13 December 2026).** The scan
+returned SCAN-OVERLAP; see `docs/pt_memo_scan_landed.md`. Training document
+identifiers into model weights is established prior art (generative retrieval
+from 2022; source-aware training and Active Indexing for intrinsic citation),
+and GRPO with citation rewards is established in the retrieval-augmented
+setting. PT-MeMo therefore does not claim either ingredient. Its claim is
+narrower:
 
-If both pass, PT-MeMo becomes a micro-paper: provenance-tagged reflection QA
-synthesis plus RL on the Memory model with citation reward. The idea fills
-an author-admitted gap in Quek et al's impact statement and gives GRPO a
-principled role in the MeMo family. Target venue candidates: NeurIPS Safe ML
-Workshop 2027, ICLR 2027 Trustworthy AI, or IEEE TAI short paper.
+> Reinforcement-learned, section-level provenance for a decoupled
+> Memory-as-a-Model system, with the citation reward computed by a verifier
+> that has privileged access to the corpus while the policy does not, and
+> with provenance measured end-to-end through the Executive–Memory protocol.
+
+**Gate 2, feasibility: open.** A 100-document PRA subcorpus at Qwen2.5-1.5B
+(rented compute), not 0.5B. Published supervised-only intrinsic citation
+reaches roughly 24–33% precision at 7B, so a 0.5B failure would be
+uninformative; 0.5B runs on the local laptop are plumbing checks only.
+Gate 2 passes if hypothesis H-R9.1 in `docs/pt_memo_scan_landed.md` rejects
+its null.
+
+**Dependency on R2:** section-identifier preservation (see R2 above).
+
+Candidate venues are to be confirmed against verified 2027 deadlines before
+any submission timeline is locked.
 
 ## Cross-pillar invariants with Shiremoot Finance
 
