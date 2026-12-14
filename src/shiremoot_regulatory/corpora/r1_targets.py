@@ -35,7 +35,6 @@ TARGETS: list[ProbeTarget] = [
         url="https://www.bankofengland.co.uk/prudential-regulation/publication/statements-of-policy",
         expected_type="html",
     ),
-
     # FCA — Financial Conduct Authority
     ProbeTarget(
         source="fca",
@@ -55,7 +54,6 @@ TARGETS: list[ProbeTarget] = [
         url="https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
         expected_type="pdf",
     ),
-
     # EBA — European Banking Authority
     ProbeTarget(
         source="eba",
@@ -75,7 +73,6 @@ TARGETS: list[ProbeTarget] = [
         url="https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf",
         expected_type="pdf",
     ),
-
     # BoE — Bank of England
     ProbeTarget(
         source="boe",
