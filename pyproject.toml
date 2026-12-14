@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "shiremoot-regulatory"
 version = "0.0.2.dev0"
-description = "Deduplicated regulatory RAG with tier-aware audit-invariant reward GRPO over PRA/FCA/EBA/BoE corpora (second sub-product of the Shiremoot family)"
+description = "Deduplicated regulatory RAG with tier-aware audit-invariant reward GRPO over PRA/FCA/EBA/BoE corpora (Shiremoot family)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Proprietary"}
@@ -104,6 +104,16 @@ all = [
     "shiremoot-regulatory[dev,corpora,retrieval,train,memo]",
 ]
 
+# -------------------------------------------------------------------------
+# src-layout mapping (added 14 Dec 2026 to fix R1 feasibility probe tests).
+# Setuptools needs BOTH package-dir and where=["src"] for a src/ layout to
+# install correctly as an editable package. Without both, pip install -e .
+# silently installs an empty package and all imports from shiremoot_regulatory
+# fail at runtime.
+# -------------------------------------------------------------------------
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["shiremoot_regulatory*"]
@@ -126,6 +136,8 @@ exclude = ["pinkmate", "tests", "build", "dist"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-ra --strict-markers"
+# Added 14 Dec 2026: pytest's native way to add src/ to sys.path so test
+# modules can import shiremoot_regulatory without requiring pip install -e .
 pythonpath = ["src"]
 markers = [
     "xfail: expected failure, marks test as not yet populated",
