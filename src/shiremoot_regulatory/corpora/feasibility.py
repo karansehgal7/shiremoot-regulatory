@@ -19,10 +19,9 @@ import hashlib
 import json
 import logging
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
 
 import httpx
 
@@ -60,13 +59,13 @@ class ProbeResult:
 
     target: ProbeTarget
     success: bool
-    status_code: Optional[int] = None
-    content_type: Optional[str] = None
-    content_length: Optional[int] = None
-    sha256: Optional[str] = None
-    saved_to: Optional[str] = None
-    error: Optional[str] = None
-    elapsed_seconds: Optional[float] = None
+    status_code: int | None = None
+    content_type: str | None = None
+    content_length: int | None = None
+    sha256: str | None = None
+    saved_to: str | None = None
+    error: str | None = None
+    elapsed_seconds: float | None = None
     timestamp_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
@@ -84,7 +83,7 @@ def _save_response(content: bytes, target: ProbeTarget, output_root: Path) -> Pa
 def probe_one(
     target: ProbeTarget,
     output_root: Path,
-    client: Optional[httpx.Client] = None,
+    client: httpx.Client | None = None,
 ) -> ProbeResult:
     """Probe a single ProbeTarget and return a ProbeResult."""
 
