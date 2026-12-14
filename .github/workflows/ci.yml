@@ -40,13 +40,13 @@ jobs:
         run: pip install -e ".[dev,corpora]"
 
       - name: Run ruff lint
-        run: ruff check shiremoot_regulatory tests
+        run: ruff check src/shiremoot_regulatory tests
 
       - name: Run ruff format check
-        run: ruff format --check shiremoot_regulatory tests
+        run: ruff format --check src/shiremoot_regulatory tests
 
       - name: Run mypy static type check
-        run: mypy shiremoot_regulatory
+        run: mypy src/shiremoot_regulatory
         continue-on-error: false
 
       - name: Run pytest with coverage
