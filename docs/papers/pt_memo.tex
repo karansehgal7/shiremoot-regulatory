@@ -1,0 +1,307 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Provenance-Tagged MeMo: Recovering Section-Level Attribution in Memory-as-a-Model via Reinforcement Learning with a Privileged Citation Verifier}
+
+\author{\IEEEauthorblockN{Karan Sehgal}
+\IEEEauthorblockA{\textit{Kent Business School (alumnus)} \\
+\textit{University of Kent}\\
+Canterbury, Kent, United Kingdom \\
+K.Sehgal@kent.ac.uk}}
+
+\maketitle
+
+\begin{abstract}
+Memory-as-a-Model (MeMo), introduced by Quek and colleagues in 2026, internalises a text corpus into a large language model by synthesising a five-step reflection-based question-answer training set and fine-tuning a Memory model against it. The method is competitive with retrieval-augmented generation on noise-robustness benchmarks, but its authors explicitly concede in the paper's impact statement that the synthesis pipeline may obscure the provenance of retrieved information. In the model-risk setting in which this work is motivated, provenance obscurity is a hard failure: model outputs consumed by regulated-firm Senior Managers must, under International Standard on Auditing 315 (Revised) and 540 (Revised), be traceable to the specific section of the specific document that provided the evidence, not merely to the document as a whole. This paper presents Provenance-Tagged MeMo (PT-MeMo), an extension of MeMo that recovers section-level attribution through three design choices: (1) the five-step reflection synthesiser is modified to preserve a hierarchical source identifier of the form \texttt{<source>/<document>/<version>/<section>} on every synthesised question-answer pair; (2) the Memory model is trained via Group Relative Policy Optimisation with a privileged-verifier reward, in which a separate verifier model holding ground-truth corpus access adjudicates whether each atomic claim in the generated answer resolves to its cited section identifier; (3) at inference, the Memory-Executive protocol is decoupled such that the Memory model may abstain and hand back to a classical retrieval-augmented generation pipeline when its confidence falls below a configurable threshold. We position PT-MeMo against the closest published alternative, RING (Xu et al. 2026), which uses a Longest Common Subsequence overlap reward inside a single Mixture-of-Memory-Experts architecture but does not produce cited answers, through a direct ablation (A2') in which only the reward function is swapped. We formalise four falsifiable hypotheses (H-R9.1 through H-R9.5) with paired-bootstrap verdict semantics inherited from the sibling hypothesis-suite paper, and specify a kill criterion under which the verifier-reward novelty is retired if the LCS-overlap reward wins the ablation at both 1.5B and 3B parameter scales. The experiment plan targets evaluation on a Prudential Regulation Authority supervisory-document corpus assembled under the Shiremoot Regulatory sub-product; preliminary feasibility results are reported where available and empirical sections are stubbed for the pending full run.
+\end{abstract}
+
+\begin{IEEEkeywords}
+memory-as-a-model, retrieval-augmented generation, reinforcement learning, Group Relative Policy Optimisation, provenance, citation accuracy, regulatory compliance, PRA SS1/23, ISA 315, generative retrieval, parametric retrieval
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Large language models fine-tuned over a specific document corpus can internalise the corpus into their parameters, producing a parametric retrieval system that does not require an external vector store at inference. Memory-as-a-Model (MeMo), introduced by Quek et al.~\cite{quek2026memo} in May 2026, is a prominent recent instance of this approach: a five-step reflection-based question-answer synthesiser generates a training set from the target corpus, and a Memory model is fine-tuned against the synthetic set using a three-stage Executive-Memory protocol. The method is reported as competitive with retrieval-augmented generation (RAG)~\cite{lewis2020rag} on noise-robustness benchmarks and offers an attractive deployment footprint, requiring only the Memory model at inference rather than the model plus a vector store.
+
+MeMo has, however, a property that its authors acknowledge candidly in the paper's own impact statement: the five-step synthesis pipeline produces question-answer pairs in which the originating document identifier is not retained in the training data. The paper notes that this ``may obscure the provenance of retrieved information''. In many use cases (open-domain question-answering, chat assistants, information retrieval for general use) this is a minor concern. In the model-risk setting that motivates the present work, it is a hard failure. A model output consumed by a United Kingdom regulated-firm Senior Manager, held accountable under the Senior Managers and Certification Regime~\cite{fca2016smcr}, must be traceable to the specific section of the specific document that provided the evidence. International Standard on Auditing 315 (Revised)~\cite{iaasb2019isa315} and ISA 540 (Revised)~\cite{iaasb2018isa540} require that the external auditor be able to reproduce the model's evidence trail; a document-level or lower-fidelity citation does not satisfy this requirement because supervisory documents (for example Prudential Regulation Authority Supervisory Statement SS1/23~\cite{pra2023ss1}) are routinely revised at the section level and the auditor must be able to verify that the claim rests on the correct version of the correct section.
+
+This paper presents Provenance-Tagged MeMo (PT-MeMo), an extension of MeMo that recovers section-level attribution. The method has three design choices, each of which we argue is necessary. First, the five-step reflection synthesiser is modified to retain a hierarchical source identifier of the form \texttt{<source>/<document>/<version>/<section>} on every synthesised question-answer pair; for a claim derived from Prudential Regulation Authority Supervisory Statement SS1/23 section 2.4 in its May 2023 version, the identifier is \texttt{pra/ss1-23/v2023-05/2.4}. Second, the Memory model is trained via Group Relative Policy Optimisation~\cite{shao2024deepseekmath, deepseek2025r1} with a privileged-verifier reward: a separate verifier model holds ground-truth corpus access and adjudicates whether each atomic claim in the generated answer resolves to its cited section identifier. Third, the Memory-Executive protocol is decoupled such that the Memory model may abstain and hand back to a classical retrieval-augmented generation pipeline when its posterior confidence falls below a configurable threshold.
+
+The closest published alternative to our method is RING~\cite{xu2026ring}, introduced by Xu et al. in August 2026 from the Institute of Computing Technology at the Chinese Academy of Sciences in collaboration with Xiaohongshu. RING internalises a corpus into a single large language model through Continued Pre-Training, Supervised Fine-Tuning, and Group Sequence Policy Optimisation~\cite{xu2025gspo}, with the retrieval expertise concentrated in a Mixture-of-Memory-Experts architectural conversion. RING shares with PT-MeMo the goal of RL-trained parametric retrieval, but differs from it on five dimensions that we enumerate in Section~\ref{sec:relwork}: RING uses a Longest Common Subsequence overlap reward (not a verifier reward), produces an unattributed answer block (not cited answers), uses a single-model Mixture-of-Memory-Experts architecture (not a decoupled Memory-Executive protocol), evaluates on question-answering accuracy and evidence recall (not section-level provenance accuracy), and has no abstention mechanism (not an abstention-to-RAG handback). The ablation arm A2' specified in Section~\ref{sec:method} ports RING's reward function (and only its reward function, not its trainer or its architectural conversion) into the PT-MeMo pipeline, enabling a head-to-head comparison of the verifier-reward design choice against the LCS-overlap alternative.
+
+Our contribution is threefold. First, we introduce the PT-MeMo design with the three specific choices motivated above. Second, we formalise four falsifiable hypotheses (H-R9.1 through H-R9.5) with paired-bootstrap verdict semantics inherited from the sibling hypothesis-suite paper~\cite{sehgal2026hypothesis}, enabling the design to be falsified by reviewer-defensible statistical tests rather than by anecdote. Third, we specify a kill criterion under which the verifier-reward novelty is retired if the LCS-overlap reward wins the A2' ablation at both 1.5B and 3B parameter scales, preserving the remaining four novelty dimensions as fallback.
+
+The remainder of the paper is organised as follows. Section~\ref{sec:background} describes the MeMo architecture and the regulatory context that motivates the provenance requirement. Section~\ref{sec:relwork} surveys related work in parametric retrieval, cited-answer generation, and reinforcement learning for memory-augmented language models. Section~\ref{sec:method} specifies the PT-MeMo design choices, the Memory-Executive protocol, the privileged-verifier reward, and the ablation design. Section~\ref{sec:hypotheses} formalises the four falsifiable hypotheses and their paired-bootstrap verdict semantics. Section~\ref{sec:exp} describes the experimental setup (corpus, evaluation metric, compute tier). Section~\ref{sec:eval} reports the empirical evaluation; at the time of this draft, the full feasibility run is scheduled on a Qwen2.5-1.5B rented compute tier and this section is stubbed pending results. Section~\ref{sec:discussion} discusses the cross-pillar information-preservation invariant that connects this paper to the sibling hypothesis-suite paper, and to the broader Shiremoot research programme. Section~\ref{sec:threats} enumerates threats to validity. Section~\ref{sec:conclusion} concludes and identifies future work.
+
+\section{Background}\label{sec:background}
+
+\subsection{Memory-as-a-Model}
+
+MeMo~\cite{quek2026memo} is a framework for internalising a text corpus into the parameters of a large language model. The framework has three logical stages. The first stage is corpus synthesis: a five-step reflection-based question-answer synthesiser processes the target corpus, producing a synthetic training set. The five steps of the synthesiser are (approximately): read a document; summarise its main claims; generate candidate questions; answer each question; and reflect on the answer against the source document, iterating the answer until it is judged consistent. The output of this stage is a set of question-answer pairs that carry the \emph{content} of the source corpus but not its identifier structure; this is where the provenance obscurity originates.
+
+The second stage is Memory-model fine-tuning: a Memory model (in the original paper, a Qwen2.5-1.5B-Instruct base) is fine-tuned on the synthetic question-answer set, learning to answer corpus-derived questions from its parameters alone, without access to the original corpus at inference time.
+
+The third stage is the Executive-Memory protocol: at inference, an Executive model (typically a general-purpose large language model) receives the user's question, routes it to the Memory model for parametric lookup, and composes a final answer. The protocol as published is three-stage, with the Executive responsible for question decomposition, Memory consultation, and answer composition.
+
+MeMo is reported as competitive with classical retrieval-augmented generation on noise-robustness benchmarks (in particular, benchmarks in which the retrieved context contains distracting or irrelevant passages). The method is also attractive from a deployment standpoint: the Memory model is small (1.5B parameters in the original configuration) and does not require an external vector store at inference.
+
+The method has a structural property, acknowledged by the authors, that is a hard blocker for our setting: the synthetic question-answer training set does not carry the source document identifier, and the trained Memory model therefore cannot report, at inference, which document provided the evidence for its answer. The authors' impact statement notes that this ``may obscure the provenance of retrieved information''. PT-MeMo is a direct response to this acknowledged gap.
+
+\subsection{The regulatory context}
+
+The present work is motivated by the model-risk setting in United Kingdom regulated finance. Under Prudential Regulation Authority Supervisory Statement SS1/23~\cite{pra2023ss1}, a firm's Senior Manager accountable under the Senior Managers and Certification Regime~\cite{fca2016smcr} must evidence that model outputs informing regulated decisions are traceable to the regulatory sources on which the decisions rest. International Standard on Auditing 315 (Revised)~\cite{iaasb2019isa315} and ISA 540 (Revised)~\cite{iaasb2018isa540} extend this accountability to the external audit: the auditor must be able to reproduce the model's evidence trail, to the specific section of the specific version of the specific document that supplied the claim.
+
+Supervisory documents in this domain are version-controlled at the section level. Prudential Regulation Authority Supervisory Statement SS1/23 was revised between its 2023 consultation draft and its May 2023 final version, with section-level amendments documented in the accompanying consultation response. A citation to ``SS1/23'' as a whole, without section and version, is insufficient for the audit to verify that the claim rests on the correct wording. The hierarchical identifier \texttt{pra/ss1-23/v2023-05/2.4} is the minimal fidelity required.
+
+This regulatory context dictates the provenance requirement that PT-MeMo is designed to meet. It also motivates the choice of evaluation corpus (Prudential Regulation Authority supervisory documents) and the choice of evaluation metric (section-level provenance accuracy, not document-level citation recall).
+
+\section{Related Work}\label{sec:relwork}
+
+\subsection{RING: the closest prior art}
+
+RING (Retrieval-Internalized Generation)~\cite{xu2026ring}, introduced by Xu et al. in August 2026, is the closest published prior art to PT-MeMo. RING internalises a corpus into a single large language model through three training stages: Continued Pre-Training on the raw corpus; Supervised Fine-Tuning on question-answer pairs derived from the corpus; and reinforcement learning via Group Sequence Policy Optimisation~\cite{xu2025gspo} with a Longest Common Subsequence (LCS) overlap reward. The retrieval expertise is concentrated in a Mixture-of-Memory-Experts architectural conversion, in which a subset of the Transformer's feed-forward layers is replaced by a routing-plus-experts structure. At inference, the model emits a \texttt{<retrieval>} block containing recalled evidence fragments followed by an \texttt{<answer>} block containing the generated response.
+
+RING shares with PT-MeMo three material dimensions of overlap: both train the model to internalise the corpus via reinforcement learning; both train end-to-end over the retrieve-then-generate path; and both apply the reward signal to the recalled evidence, not only to the answer. PT-MeMo differs from RING on five dimensions, each of which motivates a design choice that we justify below.
+
+\textit{Reward signal.} RING's search reward is the Longest Common Subsequence between the model's recalled evidence block and the ground-truth evidence passage. PT-MeMo's reward is adjudicated by a separate verifier model holding ground-truth corpus access, measuring whether each atomic claim in the generated answer resolves to its cited section identifier. LCS overlap rewards text similarity; the verifier reward rewards attribution correctness.
+
+\textit{Answer attribution.} RING's \texttt{<answer>} block contains no inline citations. The evidence is present in the preceding \texttt{<retrieval>} block but is not bound to specific claims in the answer. PT-MeMo produces cited answers where each atomic claim carries a hierarchical source identifier.
+
+\textit{Architecture.} RING uses a single large language model with a Mixture-of-Memory-Experts conversion. PT-MeMo uses a decoupled Memory-Executive protocol in which Memory and Executive are distinct models communicating via a three-stage protocol. The decoupling permits independent sizing and independent updates.
+
+\textit{Evaluation metric.} RING is evaluated on question-answering accuracy and evidence recall. PT-MeMo introduces a strict section-level provenance accuracy metric: for each atomic claim in the generated answer, the metric checks whether the cited section identifier matches the source from which the claim is derived.
+
+\textit{Abstention.} RING has no abstention mechanism. PT-MeMo includes a first-class abstention-to-RAG handback: if the Memory model's posterior confidence falls below a configurable threshold, control is handed to a classical retrieval-augmented generation pipeline with full corpus access. This provides a graceful degradation path for queries on which the parametric retrieval is unreliable.
+
+An important methodological note: RING uses Group Sequence Policy Optimisation (GSPO)~\cite{xu2025gspo}, which differs from the Group Relative Policy Optimisation (GRPO) used by PT-MeMo. In the A2' ablation arm (Section~\ref{sec:method}), we port only RING's reward function into the PT-MeMo pipeline, retaining the GRPO trainer via the TRL library's \texttt{GRPOTrainer}~\cite{vonwerra2020trl}. Mixing a reward function from one method with a trainer from another framework is methodologically standard and reviewer-defensible, provided (as we do) that the mix is explicitly documented and the independence of the two choices is discussed in the design-space analysis.
+
+\subsection{Cited-answer generation}
+
+Khalifa et al.~\cite{khalifa2024sat} introduce Source-Aware Training, which bakes document identifiers into the pretraining objective to enable intrinsic citation at inference. The method is supervised-only (no reinforcement learning) and is closest to PT-MeMo in spirit but distinct in training regime. Cite Pretrain~\cite{huang2026cite}, from Duke and Meta, extends the active-indexing approach of Khalifa to larger-scale supervised training and reports intrinsic-citation precision in the 24 to 33 per cent range at 7B parameter scale; this result is directly relevant to our compute-tier selection discussion in Section~\ref{sec:exp}.
+
+RARR~\cite{gao2023rarr}, Attributed QA~\cite{bohnet2022attributedqa}, and RICHES~\cite{jain2024riches} are prominent prior lines of work on cited-answer generation. RARR and Attributed QA are post-hoc attribution methods: they take an answer and search for supporting evidence, rather than training the model to produce cited answers end-to-end. RICHES performs constrained decoding with interleaved retrieval, using prompting and decoding strategies rather than reinforcement learning. None of these three methods occupy PT-MeMo's RL-trained-intrinsic-citation design space.
+
+\subsection{Generative retrieval}
+
+DSI~\cite{tay2022dsi} (``Differentiable Search Index'') established the paradigm of training a Transformer to emit document identifiers as output, bypassing the need for an external search index. 1-PAGER~\cite{jain2023onepager} extends this to a one-pass answer-and-evidence retrieval. More recent work on generative retrieval with reinforcement learning (CIKM 2025~\cite{cikm2025generative}, TCA~\cite{tca2026}, EG-GRPO~\cite{eggrpo2026}, Retrieval-GRPO~\cite{retrievalgrpo2026}) uses RL to train models that emit retrieval identifiers (document identifiers, semantic cluster identifiers), not cited answers with resolved evidence. These works are cleared by PT-MeMo's narrowed claim: they occupy the retrieval-identifier output space, not the cited-answer output space.
+
+\subsection{Reinforcement learning for parametric knowledge}
+
+Beyond Reasoning~\cite{beyondreasoning2026}, Knowledgeable-R1~\cite{knowledgeabler1}, and related work use RL to train parametric knowledge recall with binary answer-accuracy rewards. These works provide motivation (reinforcement learning can unlock parametric retrieval capabilities not present in the base supervised-fine-tuned model) but do not introduce citation signals and are therefore not direct prior art threats to PT-MeMo.
+
+\subsection{Supervised memory integration}
+
+SR-KI~\cite{srki2026} introduces supervised attention and key-value cache knowledge integration, showing that knowledge can be injected post-training via the key-value cache rather than through full weight updates. The method is supervised, not RL-trained, and does not produce cited answers. We cite it as a feasibility comparator: it demonstrates that corpus knowledge can be injected into a transformer model at modest computational cost, strengthening the plausibility that PT-MeMo's feasibility-tier (Qwen2.5-1.5B) is adequate for the task. Cartridges~\cite{eyuboglu2026cartridges}, from the self-study key-value-cache distillation line of work (ICLR 2026), is a related supervised method sharing the key-value-injection premise but similarly lacking citations.
+
+\subsection{Sibling paper: the hypothesis suite}
+
+This paper has a sibling~\cite{sehgal2026hypothesis} in the Shiremoot research programme umbrella that presents a falsifiable hypothesis suite for integration-level PRA SS1/23 model risk compliance testing. The sibling paper provides the paired-bootstrap verdict semantics (CHAMPION\_WINS / CHALLENGER\_WINS / INCONCLUSIVE) that PT-MeMo inherits for its own hypotheses (Section~\ref{sec:hypotheses}). The two papers are complementary: the sibling constructs the verdict primitive for champion-challenger model comparisons; the present paper constructs the parametric-retrieval-with-citation method whose variants can themselves be compared under the sibling's verdict primitive.
+
+\section{Method}\label{sec:method}
+
+\subsection{Overview}
+
+PT-MeMo extends MeMo through three design choices: hierarchical source identifier preservation in the synthesiser; Group Relative Policy Optimisation with a privileged-verifier reward in the Memory-model training loop; and abstention-to-RAG handback in the Memory-Executive inference protocol. Figure~\ref{fig:architecture} (to be inserted in Draft 5) sketches the architecture.
+
+\subsection{Hierarchical source identifier preservation}
+
+The MeMo five-step reflection synthesiser is modified to retain, on every synthesised question-answer pair, a hierarchical source identifier of the form \texttt{<source>/<document>/<version>/<section>}. The source field identifies the regulatory authority (\texttt{pra} for Prudential Regulation Authority; \texttt{fca} for Financial Conduct Authority; \texttt{eba} for European Banking Authority; \texttt{boe} for Bank of England). The document field identifies the specific document (\texttt{ss1-23} for Supervisory Statement 1/23). The version field identifies the document version (\texttt{v2023-05} for the May 2023 version, following the ISO 8601-style year-month convention). The section field identifies the hierarchical section number within the document (\texttt{2.4} for subsection 2.4).
+
+The identifier is attached to the synthesised question-answer pair at generation time, by the synthesiser tracking the source position during its five-step reflection. For each atomic claim in the synthesised answer, the identifier of the source section from which the claim was derived is recorded as a structured annotation. The annotations are retained in the training set and are visible to the Memory model's training loop as supervision signal for the citation head.
+
+\subsection{Group Relative Policy Optimisation with a privileged-verifier reward}
+
+The Memory model is fine-tuned via Group Relative Policy Optimisation~\cite{shao2024deepseekmath, deepseek2025r1} using the Transformer Reinforcement Learning library's \texttt{GRPOTrainer}~\cite{vonwerra2020trl}, with vLLM~\cite{kwon2023vllm} for rollout generation and PEFT~\cite{mangrulkar2022peft} for Low-Rank Adaptation~\cite{hu2022lora} parameter-efficient fine-tuning.
+
+The reward function is adjudicated by a separate verifier model that holds ground-truth corpus access (the policy model, by design, does not have corpus access at inference). For each generated answer, the verifier parses the answer into atomic claims, extracts the cited section identifier for each claim, and checks whether the cited section's text supports the claim. The reward decomposes into three components: an attribution component (whether each cited section genuinely supports the claim); a coverage component (whether each atomic claim has a citation); and a conciseness component (whether the citations are at the section level, not the document level).
+
+The verifier's privileged access is central to the method's design. The alternative, giving the policy model corpus access at inference, would collapse the method into a retrieval-augmented generation baseline and would not test the parametric retrieval capability that the method is designed to demonstrate. A verifier with privileged access at training time is methodologically parallel to classical supervised learning: the label is a signal available at training time but not at inference.
+
+\subsection{Decoupled Memory-Executive protocol with abstention-to-RAG}
+
+At inference, the Memory-Executive protocol is decoupled. The Executive model (a general-purpose large language model) receives the user's question, decomposes it into sub-questions where appropriate, and routes each sub-question to the Memory model. The Memory model returns, for each sub-question, a cited answer (or an abstention token if its posterior confidence falls below a configurable threshold). The Executive composes the final answer from the Memory model's returns, including inline citations in the hierarchical identifier format.
+
+The abstention-to-RAG handback is triggered when the Memory model returns an abstention token. On abstention, the sub-question is re-routed to a classical retrieval-augmented generation pipeline with full corpus access. This pipeline is explicitly a second-class path: the Memory model is the primary retriever; abstention is the graceful degradation. Our evaluation metric (Section~\ref{sec:exp}) measures the abstention rate as a quality signal: a model that abstains too frequently is under-trained; a model that abstains too rarely is over-confident.
+
+\subsection{Experimental arms}
+
+We specify five experimental arms for the feasibility and ablation study:
+
+\textbf{A0 (baseline)}: Classical retrieval-augmented generation with BGE-M3 embeddings, FAISS index, maximum-marginal-relevance reranker, and Qwen2.5-1.5B-Instruct generator. No parametric retrieval; the corpus is accessed at inference.
+
+\textbf{A1 (MeMo baseline)}: Published MeMo pipeline at Qwen2.5-1.5B-Instruct. Trained Memory model; no citations; no abstention.
+
+\textbf{A2 (PT-MeMo primary)}: PT-MeMo with privileged-verifier reward, hierarchical identifier preservation, Memory-Executive protocol with abstention, at Qwen2.5-1.5B-Instruct.
+
+\textbf{A2' (RING-reward ablation)}: PT-MeMo with LCS-overlap reward (ported from RING~\cite{xu2026ring}), hierarchical identifier preservation, Memory-Executive protocol with abstention, at Qwen2.5-1.5B-Instruct. Trainer retained as GRPO (not GSPO).
+
+\textbf{A3 (ablation without split)}: PT-MeMo with privileged-verifier reward but without the Memory-Executive decoupling (single-model inference), at Qwen2.5-1.5B-Instruct. Tests whether the decoupled architecture contributes independently.
+
+Arms A0 and A1 provide the non-PT-MeMo baselines. Arm A2 is the primary method. Arm A2' tests the reward-function design choice against the strongest published alternative. Arm A3 tests the architectural decoupling. If feasibility at 1.5B is confirmed, arms A2 and A2' are re-run at Qwen2.5-3B-Instruct to verify that the ablation outcome generalises across scales.
+
+\section{Falsifiable Hypotheses}\label{sec:hypotheses}
+
+We specify four falsifiable hypotheses with paired-bootstrap verdict semantics inherited from the sibling hypothesis-suite paper~\cite{sehgal2026hypothesis}. For each hypothesis we state: the null and alternative; the test statistic; and the verdict mapping.
+
+\subsection{H-R9.1 (verifier reward is learnable at 1.5B)}
+
+Arm A2's mean section-level provenance accuracy on the held-out evaluation set exceeds the mean of arm A1 (unchanged MeMo baseline) by a margin whose paired-bootstrap 95 per cent confidence interval excludes zero.
+
+\textbf{Verdict mapping}: \textsc{pt\_memo\_wins} if CI lower bound $> 0$; \textsc{memo\_wins} if CI upper bound $< 0$; \textsc{inconclusive} if CI straddles zero. The \textsc{memo\_wins} verdict here would be structurally surprising (the baseline has no citation signal in its training data) and would indicate either a bug in the PT-MeMo pipeline or an unexpected regularisation effect in the baseline; either outcome is reviewer-informative.
+
+\subsection{H-R9.2 (verifier-adjudicated attribution exceeds point-match citation recall)}
+
+Arm A2's verifier-adjudicated attribution correctness exceeds its point-match citation recall by at least 10 percentage points, indicating that the verifier's hierarchical partial-credit scoring provides material information beyond what is captured by exact-match recall.
+
+\subsection{H-R9.3 (abstention-to-RAG handback preserves quality on low-confidence queries)}
+
+On the subset of queries on which arm A2 abstains, the abstention-to-RAG handback achieves quality (as measured by F1 against the ground-truth answer set) within 3 percentage points of the arm A0 classical retrieval-augmented generation baseline, demonstrating that the abstention path does not introduce a quality penalty on the queries for which it is engaged.
+
+\subsection{H-R9.4 (section-level provenance accuracy survives scale increase)}
+
+The relative advantage of arm A2 over arm A1 on section-level provenance accuracy, as measured at 1.5B, is retained at 3B (margin reduction of at most 5 percentage points relative to the 1.5B margin). This hypothesis tests that the method is not artefactually boosted by the small-scale training regime.
+
+\subsection{H-R9.5 (verifier reward beats LCS-overlap reward)}
+
+Arm A2's mean section-level provenance accuracy exceeds arm A2's mean by a margin whose paired-bootstrap 95 per cent confidence interval excludes zero.
+
+\textbf{Verdict mapping}: \textsc{verifier\_wins} if CI lower bound $> 0$; \textsc{lcs\_wins} if CI upper bound $< 0$; \textsc{inconclusive} if CI straddles zero.
+
+\textbf{Kill criterion}: if H-R9.5 reports \textsc{lcs\_wins} at both 1.5B and 3B scales, the verifier-reward novelty claim is retired and the paper is reframed around the remaining four novelty dimensions (hierarchical identifier preservation, decoupled Memory-Executive protocol, abstention-to-RAG handback, section-level provenance accuracy as evaluation metric). This fallback preserves the PT-MeMo contribution while honestly acknowledging that the simpler reward function wins on the measured metric.
+
+\section{Experimental Setup}\label{sec:exp}
+
+\subsection{Corpus}
+
+The evaluation corpus is a Prudential Regulation Authority supervisory-document corpus assembled under the Shiremoot Regulatory sub-product. The corpus comprises PRA Supervisory Statements (SS1/23, SS2/19, SS12/13, and others), PRA Policy Statements, Bank of England speeches touching on model risk, European Banking Authority Regulatory Technical Standards, and Financial Conduct Authority finalised guidance on model risk management. Each document is scraped, normalised to Markdown with preserved section boundaries, and tagged with the hierarchical source identifier specified in Section~\ref{sec:method}.
+
+The evaluation benchmark is a set of 500 hand-authored question-answer-citation triples covering the corpus, with each triple specifying the question, the expected answer, and the expected section-level citation. The benchmark is partitioned 70-15-15 into training, validation, and test splits; the test split is used for all reported metrics.
+
+\subsection{Compute tiers}
+
+Feasibility experiments are conducted at Qwen2.5-1.5B-Instruct~\cite{yang2024qwen25} scale on rented cloud compute (Lambda Labs or RunPod L40S 48 GB, approximately \$30 to \$80 per training run). The choice of 1.5B as the feasibility tier, rather than 0.5B, reflects evidence from Cite Pretrain~\cite{huang2026cite} that intrinsic-citation precision at supervised-only 7B scale lies in the 24 to 33 per cent range: a 0.5B failure would be uninformative (could be either method failure or scale floor). If feasibility at 1.5B is confirmed (H-R9.1 passes), scale-up experiments are conducted at Qwen2.5-3B-Instruct on the same cloud infrastructure.
+
+\subsection{Evaluation metric}
+
+The primary evaluation metric is section-level provenance accuracy: for each atomic claim in the generated answer, the metric checks whether the cited section identifier matches the identifier of the source section from which the claim is derived. The metric is computed per claim and averaged across all claims in the answer; the per-answer score is averaged across all questions in the test split.
+
+Secondary metrics are: question-answering F1 against the expected answer; abstention rate; retrieval-augmented-generation handback quality on the abstention subset; and computational cost (training and inference).
+
+\section{Evaluation}\label{sec:eval}
+
+\textit{This section is stubbed pending the feasibility run at Qwen2.5-1.5B-Instruct. The experimental infrastructure is in place; the training run is scheduled for the compute tier identified in Section~\ref{sec:exp}. Preliminary results will be added in Draft 5 of this paper.}
+
+The planned evaluation structure is as follows:
+
+\textbf{Table I} will report the five-arm comparison on the primary metric (section-level provenance accuracy), with per-arm mean, 95 per cent paired-bootstrap confidence interval, and the H-R9.1 and H-R9.5 verdicts.
+
+\textbf{Table II} will report the secondary metrics (question-answering F1, abstention rate, abstention-handback quality, training cost, inference cost) for each arm.
+
+\textbf{Figure 1} will present a bar chart of section-level provenance accuracy across the five arms, with error bars drawn from the paired-bootstrap distribution.
+
+\textbf{Figure 2} will present the verifier-adjudicated attribution breakdown by SS1/23 principle (claims deriving from Principle 1, Principle 2, Principle 3, Principle 4 of SS1/23), probing whether the method's accuracy is uniform across the regulatory principles or is biased toward particular principle families.
+
+\textbf{Table III} (if the scale-up experiment is run) will report the 1.5B-versus-3B comparison, testing H-R9.4.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{The cross-pillar information-preservation invariant}
+
+The present paper and its sibling~\cite{sehgal2026hypothesis} share an underlying framing that becomes clearer when the two are read together. The sibling paper constructs a hypothesis suite whose H6 verdict is deterministically checkable against a SHA-256 digest of the empirical results artefact: an information-preservation invariant over the hypothesis-suite's results. The present paper constructs a method whose output is a cited answer in which every atomic claim resolves to its source section identifier: an information-preservation invariant over the model's recall. Both mechanisms are instances of the same underlying regulatory principle: the information content of a governance-relevant artefact (whether a validation result or an evidence trail) must be preserved and verifiable from the moment of its creation to the moment of its audit review.
+
+This cross-pillar information-preservation invariant is not an incidental similarity. It is, in our reading, the operational core of what Prudential Regulation Authority Supervisory Statement SS1/23 Principle 1 (named accountability) requires when the model being governed is a machine-learning system. In classical finance, the auditability of a journal entry rests on the double-entry book-keeping identity: debit equals credit, invariantly. In machine-learning-based finance, there is no equivalent invariant preserved by construction; it must be built into the validation harness and into the model's output protocol. Our two papers, the sibling and the present, construct two instances of such an invariant: one at the validation-harness level, one at the model-output level. The Shiremoot research programme's long-term claim is that this cross-pillar invariant is the right theoretical scaffold for machine-learning model risk governance under SS1/23.
+
+\subsection{Why the verifier reward, not a simpler LCS reward}
+
+A natural question is whether the privileged-verifier reward is necessary, given that RING~\cite{xu2026ring} achieves competitive results on question-answering benchmarks using the simpler LCS-overlap reward. We argue that the verifier reward is necessary for three reasons, each testable by ablation.
+
+First, LCS overlap rewards text similarity, not attribution correctness. A recalled evidence passage that happens to share lexical content with the ground-truth evidence earns full LCS reward even if the citation it supports is semantically incorrect. The verifier reward, by contrast, measures whether the citation genuinely supports the claim.
+
+Second, LCS overlap is only computable when ground-truth evidence passages are available at training time. The verifier-reward design generalises to any corpus where section-level ground truth exists, which includes supervisory documents whose section structure is known but whose per-claim evidence passages are not individually curated.
+
+Third, LCS overlap rewards favour verbose recall (longer recalled passages have more opportunities to match the ground-truth text). The verifier reward is agnostic to recall length and rewards precision.
+
+These three motivations are directly testable by the H-R9.5 ablation. If the ablation outcome is \textsc{verifier\_wins}, the verifier-reward novelty is demonstrated. If \textsc{lcs\_wins}, the kill criterion fires and the paper is reframed around the remaining four novelty dimensions. If \textsc{inconclusive}, the verifier reward is retained on principled grounds (it generalises beyond the training setting; it is agnostic to recall length).
+
+\subsection{Transferability beyond the regulatory corpus}
+
+PT-MeMo is specified in terms of the Prudential Regulation Authority supervisory corpus, but the underlying method is domain-neutral. The hierarchical identifier format \texttt{<source>/<document>/<version>/<section>} generalises to any corpus with a section-level versioned structure: legal statutes, standards-body technical standards (IEEE, ISO), medical guideline documents, academic textbooks. We anticipate that PT-MeMo variants could be constructed for these domains by substituting the source-authority enumeration and the document-version convention.
+
+\section{Threats to Validity}\label{sec:threats}
+
+\subsection{Internal validity}
+
+The privileged-verifier reward introduces a dependency on the verifier model's reliability. If the verifier model is itself inaccurate (for example, if it misjudges whether a cited section supports a claim), the reward signal is noisy and the policy model's training dynamics may be destabilised. We mitigate by evaluating the verifier model's accuracy on a hand-labelled 100-pair subset before beginning the policy-model training run, and by holding the verifier model fixed across all arms to ensure that any verifier error is applied consistently.
+
+\subsection{External validity}
+
+The empirical evaluation is conducted on a single corpus (Prudential Regulation Authority supervisory documents) in a single language (English). Generalisation to other corpora, other languages, and other regulatory frameworks requires separate validation. The hypothesis structure (H-R9.1 through H-R9.5) transfers directly to any corpus with the \texttt{<source>/<document>/<version>/<section>} structure; the specific numerical thresholds may require recalibration.
+
+\subsection{Construct validity}
+
+The section-level provenance accuracy metric treats all section-level citations as equally valuable. In practice, some sections (for example, the definitions section of a regulatory document) may be less informative than others (the operational-requirement sections). A refined metric could weight sections by their information content. We treat this refinement as future work.
+
+\subsection{Unverified citations}
+
+The Related Work section cites several works whose publication venue is unconfirmed as of the Draft 4 cutoff. In particular, RING~\cite{xu2026ring} is cited by arXiv identifier (2608.01630); the venue is listed as unconfirmed pending direct verification. Before submission to any peer-reviewed venue, this and other unconfirmed-venue citations (RARR, Attributed QA, MemGPT, MemoryBank) must be re-verified through a targeted literature search.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+
+We have presented Provenance-Tagged MeMo (PT-MeMo), an extension of Memory-as-a-Model~\cite{quek2026memo} that recovers section-level attribution through three design choices: hierarchical source identifier preservation in the synthesiser; Group Relative Policy Optimisation with a privileged-verifier reward in the Memory-model training loop; and abstention-to-RAG handback in the Memory-Executive inference protocol. We have positioned the method against the closest published alternative, RING~\cite{xu2026ring}, through a direct reward-function ablation (A2'), and have specified a kill criterion under which the verifier-reward novelty is retired if the LCS-overlap reward wins the ablation at both 1.5B and 3B parameter scales.
+
+Future work falls in three directions. First, completion of the pending feasibility run at Qwen2.5-1.5B-Instruct and the scale-up at Qwen2.5-3B-Instruct, with the full five-arm evaluation reported in Draft 5 of this paper. Second, extension of the hierarchical identifier format to additional corpora (legal statutes, medical guidelines, standards-body technical standards), with corresponding re-tuning of the verifier model. Third, integration of PT-MeMo into the cross-pillar information-preservation theoretical framework developed with the sibling hypothesis-suite paper~\cite{sehgal2026hypothesis}, with the aim of publishing a programme-level synthesis paper on information-preservation invariants as the theoretical core of machine-learning model risk governance under PRA SS1/23.
+
+\section*{Acknowledgements}
+
+The author thanks Kent Business School, where the preparatory research for the broader Shiremoot programme was conducted, and the Shiremoot research programme umbrella under which the PT-MeMo design was developed. The author also thanks Quek et al. for the open publication of the MeMo codebase and documentation, which made PT-MeMo's design possible.
+
+\appendices
+
+\section{Reference-implementation commit hashes}
+
+The PT-MeMo reference implementation is under active development in the shiremoot-regulatory repository:
+\begin{center}
+\url{https://github.com/karansehgal7/shiremoot-regulatory}
+\end{center}
+
+Key artefacts shipped as of the Draft 4 cutoff:
+\begin{itemize}
+    \item PT-MeMo prior-art scan: commit \texttt{e4e355a} (PR \#6, 13 December 2026) --- \texttt{docs/pt\_memo\_scan\_landed.md}, \texttt{docs/research\_scope.md}, \texttt{docs/reward\_design.md}
+    \item Track B update with RING + A2' + H-R9.5: commit \texttt{88e3b04} (PR \#7, 14 December 2026) --- \texttt{docs/r9\_track\_b\_update.md}
+\end{itemize}
+
+The MeMo upstream codebase referenced throughout is pinned at:
+\begin{center}
+\url{https://github.com/arunv3rma/MeMo}
+\end{center}
+at commit \texttt{a679d322cf7723185f14603a67595bf0bdf98c69}.
+
+\section{Scan provenance}
+
+The prior-art inventory supporting Section~\ref{sec:relwork} was assembled through two dedicated scan passes in December 2026 using Opus 5.5 for broad and verification scans, with Opus 4.7 for verdict processing. Full scan brief, verdict, and citation-verification notes are documented in \texttt{docs/pt\_memo\_scan\_landed.md} and \texttt{docs/r9\_track\_b\_update.md} on the shiremoot-regulatory repository at the commits cited in Appendix~A.
+
+Pre-submission citation re-verification is required for: RARR, Attributed QA, MemGPT, MemoryBank, Self-RAG, and CiteFix (full list in the Draft 4 README).
+
+\bibliographystyle{IEEEtran}
+\bibliography{pt_memo}
+
+\end{document}
