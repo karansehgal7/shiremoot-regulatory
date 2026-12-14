@@ -67,3 +67,7 @@ checkpoints/
 
 # Node (in case any shields.io badge generation gets scripted)
 node_modules/
+
+# R1 feasibility probe local artefacts
+r1_feasibility/
+
