@@ -105,6 +105,7 @@ all = [
 ]
 
 [tool.setuptools.packages.find]
+where = ["src"]
 include = ["shiremoot_regulatory*"]
 exclude = ["tests*", "docs*", "pinkmate*", "build*", "dist*"]
 
@@ -125,6 +126,7 @@ exclude = ["pinkmate", "tests", "build", "dist"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-ra --strict-markers"
+pythonpath = ["src"]
 markers = [
     "xfail: expected failure, marks test as not yet populated",
 ]
