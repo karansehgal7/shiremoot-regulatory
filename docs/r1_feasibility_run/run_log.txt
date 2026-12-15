@@ -1,0 +1,45 @@
+2026-12-15 13:15:33,770 INFO shiremoot_regulatory.corpora.feasibility: probing pra/ss1-23-model-risk: https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf
+2026-12-15 13:15:34,210 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf "HTTP/1.1 200 OK"
+2026-12-15 13:15:35,077 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=application/pdf size=1096596
+2026-12-15 13:15:36,089 INFO shiremoot_regulatory.corpora.feasibility: probing pra/ss2-19-pra-expectations-prop: https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2019/ss219.pdf
+2026-12-15 13:15:36,233 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2019/ss219.pdf "HTTP/1.1 200 OK"
+2026-12-15 13:15:37,688 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=application/pdf size=1795082
+2026-12-15 13:15:38,697 INFO shiremoot_regulatory.corpora.feasibility: probing pra/sops-index: https://www.bankofengland.co.uk/prudential-regulation/publication/statements-of-policy
+2026-12-15 13:15:39,002 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/prudential-regulation/publication/statements-of-policy "HTTP/1.1 302 Moved Temporarily"
+2026-12-15 13:15:39,084 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/error/404.html?item=%2fprudential-regulation%2fpublication%2fstatements-of-policy "HTTP/1.1 404 Not Found"
+2026-12-15 13:15:39,087 INFO shiremoot_regulatory.corpora.feasibility:   -> success=False status=404 type=None size=None
+2026-12-15 13:15:39,087 INFO shiremoot_regulatory.corpora.feasibility: probing fca/handbook-index: https://www.handbook.fca.org.uk/
+2026-12-15 13:15:40,007 INFO httpx: HTTP Request: GET https://www.handbook.fca.org.uk/ "HTTP/1.1 301 Moved Permanently"
+2026-12-15 13:15:40,433 INFO httpx: HTTP Request: GET https://handbook.fca.org.uk/ "HTTP/1.1 200 OK"
+2026-12-15 13:15:40,447 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=text/html; charset=utf-8 size=3671
+2026-12-15 13:15:41,450 INFO shiremoot_regulatory.corpora.feasibility: probing fca/prin-handbook: https://www.handbook.fca.org.uk/handbook/PRIN.pdf
+2026-12-15 13:15:41,539 INFO httpx: HTTP Request: GET https://www.handbook.fca.org.uk/handbook/PRIN.pdf "HTTP/1.1 301 Moved Permanently"
+2026-12-15 13:15:41,754 INFO httpx: HTTP Request: GET https://handbook.fca.org.uk/handbook/PRIN.pdf "HTTP/1.1 200 OK"
+2026-12-15 13:15:41,754 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=text/html; charset=utf-8 size=2557
+2026-12-15 13:15:41,754 INFO shiremoot_regulatory.corpora.feasibility: probing fca/fg23-5-finalised-guidance: https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf
+2026-12-15 13:15:41,966 INFO httpx: HTTP Request: GET https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf "HTTP/1.1 404 Not Found"
+2026-12-15 13:15:41,970 INFO shiremoot_regulatory.corpora.feasibility:   -> success=False status=404 type=None size=None
+2026-12-15 13:15:41,970 INFO shiremoot_regulatory.corpora.feasibility: probing eba/single-rulebook-index: https://www.eba.europa.eu/regulation-and-policy/single-rulebook
+2026-12-15 13:15:42,322 INFO httpx: HTTP Request: GET https://www.eba.europa.eu/regulation-and-policy/single-rulebook "HTTP/1.1 301 Moved Permanently"
+2026-12-15 13:15:42,419 INFO httpx: HTTP Request: GET https://www.eba.europa.eu/single-rulebook "HTTP/1.1 200 OK"
+2026-12-15 13:15:42,454 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=text/html; charset=utf-8 size=52946
+2026-12-15 13:15:43,458 INFO shiremoot_regulatory.corpora.feasibility: probing eba/interactive-single-rulebook: https://www.eba.europa.eu/regulation-and-policy/single-rulebook/interactive-single-rulebook
+2026-12-15 13:15:43,714 INFO httpx: HTTP Request: GET https://www.eba.europa.eu/regulation-and-policy/single-rulebook/interactive-single-rulebook "HTTP/1.1 200 OK"
+2026-12-15 13:15:43,722 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=text/html; charset=utf-8 size=62087
+2026-12-15 13:15:44,725 INFO shiremoot_regulatory.corpora.feasibility: probing eba/irrbb-csrbb-guidelines: https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf
+2026-12-15 13:15:45,037 INFO httpx: HTTP Request: GET https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf "HTTP/1.1 404 Not Found"
+2026-12-15 13:15:45,050 INFO shiremoot_regulatory.corpora.feasibility:   -> success=False status=404 type=None size=None
+2026-12-15 13:15:45,050 INFO shiremoot_regulatory.corpora.feasibility: probing boe/working-papers-index: https://www.bankofengland.co.uk/working-paper/staff-working-papers
+2026-12-15 13:15:45,268 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/working-paper/staff-working-papers "HTTP/1.1 200 OK"
+2026-12-15 13:15:45,279 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=text/html; charset=utf-8 size=72455
+2026-12-15 13:15:46,285 INFO shiremoot_regulatory.corpora.feasibility: probing boe/financial-stability-report-index: https://www.bankofengland.co.uk/financial-stability-report
+2026-12-15 13:15:46,560 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/financial-stability-report "HTTP/1.1 302 Moved Temporarily"
+2026-12-15 13:15:46,716 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/error/404.html?item=%2ffinancial-stability-report&layout=%7b00000000-0000-0000-0000-000000000000%7d&device=Default "HTTP/1.1 404 Not Found"
+2026-12-15 13:15:46,716 INFO shiremoot_regulatory.corpora.feasibility:   -> success=False status=404 type=None size=None
+2026-12-15 13:15:47,732 INFO shiremoot_regulatory.corpora.feasibility: probing boe/mpr-2024-may: https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2024/may/monetary-policy-report-may-2024.pdf
+2026-12-15 13:15:47,894 INFO httpx: HTTP Request: GET https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2024/may/monetary-policy-report-may-2024.pdf "HTTP/1.1 200 OK"
+2026-12-15 13:15:52,197 INFO shiremoot_regulatory.corpora.feasibility:   -> success=True status=200 type=application/pdf size=4080211
+Probing 12 targets into r1_feasibility/
+Done: 8/12 successful, 4 failed.
+Manifest: r1_feasibility\manifest.json
+Report:   r1_feasibility\report.md
