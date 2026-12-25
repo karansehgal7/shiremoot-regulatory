@@ -85,3 +85,17 @@ laptop; storage pressure is low, embedding compute pressure is the real cost.
 A per-document `LICENSES.md` is committed to each corpus bucket at R1,
 documenting source URL and applicable licence for every document. The
 commit is a one-time addition per bucket; bucket turnover is monthly.
+
+
+## Re-sourced targets after 15 December 2026 R1 feasibility drift re-check
+
+Re-check performed 25 December 2026 via `r1_feasibility/recheck_drifted.py` (v3). The 4 regulator targets that returned non-200 in the original 15 December 2026 R1 probe were re-sourced from regulator landing pages, verified empirically via live HTTP GET (HTTP 200 + non-empty body + content-SHA-256 captured), and are committed below as the canonical replacements for R2 corpus ingestion. See `r1_feasibility/recheck_manifest.json` and `r1_feasibility/recheck_report.md` for the empirical verification trail.
+
+| Source | Slug | Canonical URL | Content-type | Size (bytes) | Notes |
+|---|---|---|---|---|---|
+| `pra` | `sops-index` | https://www.bankofengland.co.uk/prudential-regulation/prudential-and-resolution-policy-index | `text/html` | 83740 | PRA topic-filterable Policy Index; replaces removed `/prudential-regulation/publication/statements-of-policy` root. |
+| `fca` | `fg23-5-finalised-guidance` | https://www.fca.org.uk/publication/finalised-guidance/fg23-5.pdf | `application/pdf` | 176350 | FG23/5 **General Guidance on Proportionality: The Dual-regulated firms Remuneration Code (SYSC 19D)**, 5 December 2023. Direct canonical PDF per FCA `/publication/finalised-guidance/fgXX-X.pdf` pattern. **This is NOT Consumer Duty (that is FG22/5)**; FG23/5 is the dual-regulated firms remuneration proportionality guidance. R2 section-ID preservation must distinguish this from Consumer Duty citations. |
+| `eba` | `irrbb-csrbb-guidelines` | https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-0?version=2022 | `text/html` | 93889 | EBA Guidelines on IRRBB and CSRBB (EBA/GL/2022/14) Single Rulebook page; relocated under `/activities/single-rulebook/` with a versioned query param. |
+| `boe` | `financial-stability-report-index` | https://www.bankofengland.co.uk/sitemap/financial-stability | `text/html` | 152053 | BoE Financial Stability sitemap (FSR index + ancillary pages); replaces removed `/financial-stability-report` root. Individual FSRs at `/financial-stability-report/<year>/<month>-<year>`. |
+
+Content SHA-256 hashes for reproducibility are in `r1_feasibility/recheck_manifest.json` under each result's `content_sha256` field. The probe script `r1_feasibility/recheck_drifted.py` is idempotent and can be re-run any time future regulator-site drift is suspected.
