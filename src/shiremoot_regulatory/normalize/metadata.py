@@ -22,7 +22,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-
 JURISDICTION_BY_SOURCE: dict[str, str] = {
     "pra": "uk-pra",
     "fca": "uk-fca",
@@ -34,14 +33,14 @@ JURISDICTION_BY_SOURCE: dict[str, str] = {
 # Doc-slug prefix → doctype. Used by :func:`infer_doctype` as a fallback when
 # the PDF/HTML metadata does not declare a doctype.
 DOCTYPE_PREFIX_MAP: dict[str, str] = {
-    "ss":            "supervisory-statement",
-    "cp":            "consultation-paper",
-    "dp":            "discussion-paper",
-    "ps":            "policy-statement",
-    "fg":            "finalised-guidance",
-    "sop":           "statement-of-policy",
+    "ss": "supervisory-statement",
+    "cp": "consultation-paper",
+    "dp": "discussion-paper",
+    "ps": "policy-statement",
+    "fg": "finalised-guidance",
+    "sop": "statement-of-policy",
     "working-paper": "working-paper",
-    "irrbb":         "guidelines",
+    "irrbb": "guidelines",
 }
 
 
@@ -49,7 +48,7 @@ DOCTYPE_PREFIX_MAP: dict[str, str] = {
 class EnrichedMetadata:
     jurisdiction: str
     doctype: str
-    publication_date: str | None   # ISO-8601 or None if unrecoverable
+    publication_date: str | None  # ISO-8601 or None if unrecoverable
     internal_references: tuple[str, ...]  # SectionId strings this doc cites
 
 
@@ -66,7 +65,7 @@ def infer_doctype(document_slug: str) -> str:
 
 
 def enrich(
-    sectioned_document,   # SectionedDocument — loose typing to avoid circular import
+    sectioned_document,  # SectionedDocument — loose typing to avoid circular import
 ) -> EnrichedMetadata:
     """Attach jurisdiction / doctype / date / references to a sectioned doc.
 
