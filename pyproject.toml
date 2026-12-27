@@ -41,6 +41,13 @@ dependencies = []
 "Sibling-Finance" = "https://github.com/karansehgal7/shiremoot-finance"
 
 [project.optional-dependencies]
+normalize = [
+    "pdfplumber>=0.11",
+    "markdownify>=0.14",
+    "beautifulsoup4>=4.12",
+    "datasketch>=1.6",
+    "lxml>=5.0",
+]
 dev = [
     "ruff>=0.7.0",
     "mypy>=1.13.0",
@@ -143,10 +150,3 @@ markers = [
     "xfail: expected failure, marks test as not yet populated",
 ]
 
-normalize = [
-    "pdfplumber>=0.11",
-    "markdownify>=0.14",
-    "beautifulsoup4>=4.12",
-    "datasketch>=1.6",
-    "lxml>=5.0",
-]
