@@ -45,10 +45,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-
 # ---------------------------------------------------------------------------
 # Frozen dataclasses (API surface for R3 dense-RAG)
 # ---------------------------------------------------------------------------
+
 
 @dataclass(frozen=True)
 class SectionId:
@@ -59,10 +59,10 @@ class SectionId:
     verifier scores against.
     """
 
-    source: str      # one of {"pra", "fca", "eba", "boe"}
-    document: str    # doc-slug, e.g. "fg23-5", "ss1-23"
-    version: str     # "v<YYYY>-<MM>" or "v<YYYY>"
-    section: str     # dot-notation hierarchical path, e.g. "B.2.2"
+    source: str  # one of {"pra", "fca", "eba", "boe"}
+    document: str  # doc-slug, e.g. "fg23-5", "ss1-23"
+    version: str  # "v<YYYY>-<MM>" or "v<YYYY>"
+    section: str  # dot-notation hierarchical path, e.g. "B.2.2"
 
     def __str__(self) -> str:  # noqa: D401 — standard dunder
         return f"{self.source}/{self.document}/{self.version}/{self.section}"
@@ -75,9 +75,9 @@ class SectionedDocument:
     source: str
     document: str
     version: str
-    sections: dict[str, str]   # section_path (dot notation) -> section markdown body
+    sections: dict[str, str]  # section_path (dot notation) -> section markdown body
     raw_markdown: str
-    sha256: str                # over raw_markdown bytes (for R2.5 manifest)
+    sha256: str  # over raw_markdown bytes (for R2.5 manifest)
 
 
 # ---------------------------------------------------------------------------
@@ -88,20 +88,22 @@ ALLOWED_SOURCES: frozenset[str] = frozenset({"pra", "fca", "eba", "boe"})
 
 # Document-slug patterns known to the system. Used by parse() to validate the
 # document part of a SectionId and to refuse FG23/5 vs FG22/5 collision.
-KNOWN_DOCUMENT_SLUGS: frozenset[str] = frozenset({
-    # PRA
-    "ss1-23",
-    "ss2-19",
-    # FCA — the two below MUST remain distinct (see module docstring).
-    "fg23-5",   # General Guidance on Proportionality — SYSC 19D remuneration (5 Dec 2023)
-    "fg22-5",   # Consumer Duty (Jul 2022)
-    # EBA
-    "irrbb-csrbb",
-    # BoE
-    "financial-stability-report",
-    "monetary-policy-report",
-    "working-papers",
-})
+KNOWN_DOCUMENT_SLUGS: frozenset[str] = frozenset(
+    {
+        # PRA
+        "ss1-23",
+        "ss2-19",
+        # FCA — the two below MUST remain distinct (see module docstring).
+        "fg23-5",  # General Guidance on Proportionality — SYSC 19D remuneration (5 Dec 2023)
+        "fg22-5",  # Consumer Duty (Jul 2022)
+        # EBA
+        "irrbb-csrbb",
+        # BoE
+        "financial-stability-report",
+        "monetary-policy-report",
+        "working-papers",
+    }
+)
 
 
 # Regex for the version-string component. Accepts "v2023-12" (month-granular)
@@ -117,9 +119,7 @@ def validate_schema(sid: SectionId) -> None:
     R3 can validate SectionIds reconstructed from the manifest.
     """
     if sid.source not in ALLOWED_SOURCES:
-        raise ValueError(
-            f"section-id source {sid.source!r} not in {sorted(ALLOWED_SOURCES)}"
-        )
+        raise ValueError(f"section-id source {sid.source!r} not in {sorted(ALLOWED_SOURCES)}")
     if sid.document not in KNOWN_DOCUMENT_SLUGS:
         raise ValueError(
             f"section-id document slug {sid.document!r} not in KNOWN_DOCUMENT_SLUGS; "
@@ -127,9 +127,7 @@ def validate_schema(sid: SectionId) -> None:
             "docs/r2_normalize_design.md before use"
         )
     if not VERSION_RE.match(sid.version):
-        raise ValueError(
-            f"section-id version {sid.version!r} does not match v<YYYY>(-<MM>)?"
-        )
+        raise ValueError(f"section-id version {sid.version!r} does not match v<YYYY>(-<MM>)?")
     if not sid.section or not sid.section[0].isalnum():
         raise ValueError(
             f"section-id section {sid.section!r} must start with alnum (e.g. 'A.1', '2.4')"

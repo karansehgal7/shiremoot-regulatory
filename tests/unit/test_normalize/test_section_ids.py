@@ -14,19 +14,19 @@ import pytest
 from shiremoot_regulatory.normalize.section_ids import (
     ALLOWED_SOURCES,
     KNOWN_DOCUMENT_SLUGS,
-    SectionId,
     VERSION_RE,
+    SectionId,
     parse,
     validate_schema,
 )
-
 
 # ---------------------------------------------------------------------------
 # Schema validator — runnable from R2.1 onward
 # ---------------------------------------------------------------------------
 
+
 def test_allowed_sources_has_four_regulators() -> None:
-    assert ALLOWED_SOURCES == frozenset({"pra", "fca", "eba", "boe"})
+    assert frozenset({"pra", "fca", "eba", "boe"}) == ALLOWED_SOURCES
 
 
 def test_known_document_slugs_distinguishes_fg23_5_and_fg22_5() -> None:
@@ -42,9 +42,9 @@ def test_known_document_slugs_distinguishes_fg23_5_and_fg22_5() -> None:
     [
         ("v2023-12", True),
         ("v2023", True),
-        ("v23-12", False),       # year must be 4-digit
-        ("2023-12", False),      # must have "v" prefix
-        ("v2023-1", False),      # month must be 2-digit
+        ("v23-12", False),  # year must be 4-digit
+        ("2023-12", False),  # must have "v" prefix
+        ("v2023-1", False),  # month must be 2-digit
         ("v2023-12-05", False),  # day granularity not permitted in schema
     ],
 )
@@ -85,6 +85,7 @@ def test_validate_schema_rejects_malformed_version() -> None:
 # ---------------------------------------------------------------------------
 # Parse-level invariants — xfail until R2.3 lands
 # ---------------------------------------------------------------------------
+
 
 @pytest.mark.xfail(reason="parse() lands in R2.3 (PR #20)", strict=True)
 def test_fg235_parts_abcd_extracted_from_sample_markdown() -> None:

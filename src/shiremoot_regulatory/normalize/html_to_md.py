@@ -44,10 +44,10 @@ class HtmlConversionResult:
 # TODO(R2.3): populate with real selectors once the R1-harvested HTML is in
 # docs/r2_html_samples/ for inspection.
 BOILERPLATE_SELECTORS: dict[str, list[str]] = {
-    "pra":  ["nav", "footer", ".boe-nav", ".cookie-banner"],
-    "fca":  ["nav", "footer", ".fca-site-nav", ".footer-wrap"],
-    "eba":  ["nav", "footer", ".eba-breadcrumb", "#cookies"],
-    "boe":  ["nav", "footer", ".boe-nav", ".cookie-banner"],
+    "pra": ["nav", "footer", ".boe-nav", ".cookie-banner"],
+    "fca": ["nav", "footer", ".fca-site-nav", ".footer-wrap"],
+    "eba": ["nav", "footer", ".eba-breadcrumb", "#cookies"],
+    "boe": ["nav", "footer", ".boe-nav", ".cookie-banner"],
 }
 
 

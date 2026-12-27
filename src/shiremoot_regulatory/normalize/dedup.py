@@ -20,7 +20,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-
 SHINGLE_SIZE: int = 5
 NUM_PERMUTATIONS: int = 128
 SAME_SOURCE_JACCARD_THRESHOLD: float = 0.85
@@ -31,9 +30,9 @@ CROSS_SOURCE_JACCARD_THRESHOLD: float = 0.95
 class DedupCluster:
     """A cluster of near-duplicate sections flagged by the LSH index."""
 
-    representative_section_id: str          # e.g. "pra/ss1-23/v2023-05/2.4"
-    member_section_ids: tuple[str, ...]     # includes the representative
-    jaccard_estimate: float                 # min pairwise within the cluster
+    representative_section_id: str  # e.g. "pra/ss1-23/v2023-05/2.4"
+    member_section_ids: tuple[str, ...]  # includes the representative
+    jaccard_estimate: float  # min pairwise within the cluster
 
 
 def near_dup_clusters(
