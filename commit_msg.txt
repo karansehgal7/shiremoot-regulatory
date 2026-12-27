@@ -1,14 +1,28 @@
-﻿R2.1 lint cleanup: fix ruff I001 import ordering in scaffold files
+﻿R2.1 mypy cleanup: add missing type annotations to scaffold
 
-CI on main after PR #20 (SHA d84fe4c) failed on the ruff lint step with
-5 I001 errors (import block un-sorted or un-formatted) across the
-normalize test files. Pytest itself passed, but the repo's
-[tool.ruff.lint] select = ["E", "F", "W", "I", "N", "UP", "B", "C4",
-"SIM", "PTH"] enforces isort-style sorting in strict mode.
+CI on main after PR #21 (SHA add98c9) failed on the mypy static type check
+step with 2 errors across the normalize scaffold:
 
-This PR runs ruff check --fix + ruff format over the R2.1 scaffold files
-to bring them into compliance with the repo-wide lint policy. No
-behavioural change: imports are reordered to isort's canonical order.
+  src/shiremoot_regulatory/normalize/dedup.py:39
+    error: Missing type arguments for generic type "list" [type-arg]
 
-Local verification: ruff check + ruff format --check are clean; pytest
-tests/unit/test_normalize/ still yields 20 passed + 6 xfailed strict.
+  src/shiremoot_regulatory/normalize/metadata.py:67
+    error: Function is missing a type annotation for one or more parameters
+
+Both land because the scaffold I originally shipped used loose typing on
+near_dup_clusters sectioned_documents: list and enrich sectioned_document:
+untyped, with a mistaken "avoid circular import" comment. There is no
+circular risk here: section_ids.py imports nothing from dedup.py or
+metadata.py, so both can import SectionedDocument directly.
+
+This PR:
+- Adds `from shiremoot_regulatory.normalize.section_ids import SectionedDocument`
+  to both dedup.py and metadata.py
+- Annotates sectioned_documents: list[SectionedDocument] in dedup.py
+- Annotates sectioned_document: SectionedDocument in metadata.py
+
+No code semantics changed; only type annotations.
+
+Local verification: mypy src/shiremoot_regulatory is clean; ruff check +
+ruff format --check are clean; pytest tests/unit/test_normalize/ still
+yields 20 passed + 6 xfailed strict.
