@@ -21,8 +21,8 @@ Example canonical section IDs this module must produce:
 
     fca/fg23-5/v2023-12/A.1          (FG23/5 Part A §1 — "Introduction")
     fca/fg23-5/v2023-12/B.2.2        (FG23/5 Part B §2.2 — "Proportionality levels")
-    fca/fg23-5/v2023-12/D.3          (FG23/5 Part D §3 — "Guidance to firms")
-    pra/ss1-23/v2023-05/2.4          (SS1/23 §2.4 — "Model inventory")
+    fca/fg23-5/v2023-12/D.4.1        (FG23/5 Part D ¶4.1 — "Guidance to firms in levels")
+    pra/ss1-23/v2023-05/P1.2         (SS1/23 Principle 1.2 — "Model inventory")
     eba/irrbb-csrbb/v2022/5.1        (EBA IRRBB Chapter 5 §1)
     boe/financial-stability-report/v2024-06/foreword
 
@@ -96,6 +96,7 @@ KNOWN_DOCUMENT_SLUGS: frozenset[str] = frozenset(
         # FCA — the two below MUST remain distinct (see module docstring).
         "fg23-5",  # General Guidance on Proportionality — SYSC 19D remuneration (5 Dec 2023)
         "fg22-5",  # Consumer Duty (Jul 2022)
+        "prin",  # FCA Handbook Principles for Businesses sourcebook (incl. PRIN 2A Consumer Duty)
         # EBA
         "irrbb-csrbb",
         # BoE

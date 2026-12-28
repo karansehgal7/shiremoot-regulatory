@@ -53,6 +53,7 @@ DOCTYPE_PREFIX_MAP: dict[str, str] = {
     "sop": "statement-of-policy",
     "working-paper": "working-paper",
     "irrbb": "guidelines",
+    "prin": "sourcebook",
 }
 
 
