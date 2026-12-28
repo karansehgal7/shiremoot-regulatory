@@ -152,3 +152,6 @@ markers = [
     "xfail: expected failure, marks test as not yet populated",
 ]
 
+[[tool.mypy.overrides]]
+module = ["readability.*"]
+ignore_missing_imports = true
