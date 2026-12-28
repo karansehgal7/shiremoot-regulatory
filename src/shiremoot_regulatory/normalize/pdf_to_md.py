@@ -173,9 +173,7 @@ def pdf_to_markdown(pdf_path: Path | str) -> PdfConversionResult:
     if not path.exists():
         raise FileNotFoundError(f"PDF not found: {path}")
     if path.suffix.lower() != ".pdf":
-        raise ValueError(
-            f"Expected a .pdf extension, got {path.suffix!r} (path: {path})"
-        )
+        raise ValueError(f"Expected a .pdf extension, got {path.suffix!r} (path: {path})")
 
     page_texts: list[str] = []
     extracted_chars = 0

@@ -25,8 +25,7 @@ try:
     import httpx
 except ImportError:  # pragma: no cover - import-time guard
     sys.stderr.write(
-        "httpx not installed. Install the corpora extras: "
-        '`pip install -e ".[corpora]"`\n'
+        'httpx not installed. Install the corpora extras: `pip install -e ".[corpora]"`\n'
     )
     sys.exit(2)
 
