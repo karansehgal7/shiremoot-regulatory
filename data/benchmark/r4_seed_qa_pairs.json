@@ -1,0 +1,1079 @@
+{
+  "schema_version": "r4.1",
+  "pairs": [
+    {
+      "qa_id": "ss123-001",
+      "question": "How does PRA SS1/23 define a model?",
+      "answer": "A quantitative method, system or approach that applies statistical, economic, financial or mathematical theories, techniques and assumptions to process input data into output (Principle 1.1, model definition).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "definitional",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P1.1",
+          "evidence": "A model is a quantitative method, system, or approach that applies statistical, economic, financial, or mathematical theories"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-002",
+      "question": "Which SS1/23 sub-principle requires a bank to keep an inventory of its models?",
+      "answer": "Principle 1.2, 'Model inventory', under Principle 1 (model identification and model risk classification).",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P1.2",
+          "evidence": "Model inventory"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-003",
+      "question": "Under SS1/23, what is risk-based model tiering meant to be used for?",
+      "answer": "To prioritise validation activities and other risk controls across the model lifecycle (Principle 1.3, model tiering).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P1.3",
+          "evidence": "Risk-based model tiering should be used to prioritise validation activities and other risk controls"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-004",
+      "question": "When a bank assesses how complex a model is for tiering under SS1/23, which factors does the PRA point to?",
+      "answer": "Factors include the nature and quality of the input data and the choice of methodology, including its assumptions, among the complexity factors listed in Principle 1.3(c).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "inferential",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P1.3",
+          "evidence": "the nature and quality of the input data, the choice of methodology (including assumptions)"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-005",
+      "question": "Who should be the Senior Management Function holder accountable for the model risk management framework under SS1/23?",
+      "answer": "The relevant SMF should be the most senior individual with responsibility for the risks the model risk management framework covers (Principle 2.2(a)).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "factual",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P2.2",
+          "evidence": "The relevant SMF(s) should be the most senior individual with the responsibility for the risks"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-006",
+      "question": "Where in SS1/23 are the board's responsibilities for model risk management set out?",
+      "answer": "Principle 2.1, 'Board of directors' responsibilities', under Principle 2 (Governance).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P2.1",
+          "evidence": "Board of directors' responsibilities"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-007",
+      "question": "Which SS1/23 sub-principle covers the role of internal audit in model risk management?",
+      "answer": "Principle 2.5, 'Internal Audit'.",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P2.5",
+          "evidence": "Internal Audit"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-008",
+      "question": "Do the SS1/23 principles extend to models bought from third-party vendors?",
+      "answer": "Yes. Principle 2.6 covers the use of externally developed models and third-party vendor products, so vendor models fall inside the bank's model risk management framework.",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "scope",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P2.6",
+          "evidence": "Use of externally developed models, third-party vendor products"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-009",
+      "question": "How often must a bank revalidate its models under SS1/23?",
+      "answer": "SS1/23 sets no fixed interval. Periodic revalidation frequency should be consistent with the model tier, so higher-tier models are revalidated more often (Principle 4.5(b)).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "factual",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P4.5",
+          "evidence": "consistent with the model tier"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": "Trap: answers that state a fixed annual cycle are wrong."
+    },
+    {
+      "qa_id": "ss123-010",
+      "question": "What counts as a post-model adjustment (PMA) for the purposes of SS1/23?",
+      "answer": "PMAs cover all model overlays, management overlays and model overrides applied to model output (definition attached to Principle 5, footnote 21).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "definitional",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P5.1",
+          "evidence": "all model overlays, management overlays, model overrides"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": "Footnote 21 is attached under Principle 5; target set to P5.1 (process for applying PMAs). Confirm footnote placement at the corpus pass."
+    },
+    {
+      "qa_id": "ss123-011",
+      "question": "Which part of SS1/23 deals with the independent validation function?",
+      "answer": "Principle 4.1, 'The independent validation function', under Principle 4 (Independent model validation).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P4.1",
+          "evidence": "The independent validation function"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-012",
+      "question": "Which SS1/23 sub-principle covers ongoing performance monitoring, including a model being used beyond its intended use?",
+      "answer": "Principle 4.4, 'Model performance monitoring' (item 4.4(b)(iv) addresses use beyond intended use).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P4.4",
+          "evidence": "Model performance monitoring"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-013",
+      "question": "Where does SS1/23 set expectations on the data used to build models?",
+      "answer": "Principle 3.2, 'The use of data', under Principle 3 (Model development, implementation and use).",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P3.2",
+          "evidence": "The use of data"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-014",
+      "question": "Which SS1/23 sub-principle covers expert judgement applied during model development?",
+      "answer": "Principle 3.4, 'Model adjustments and expert judgement'.",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P3.4",
+          "evidence": "Model adjustments and expert judgement"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-015",
+      "question": "Which SS1/23 sub-principle covers documentation of model development?",
+      "answer": "Principle 3.5, 'Model development documentation'.",
+      "tier": "IMMATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P3.5",
+          "evidence": "Model development documentation"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-016",
+      "question": "Which firms are the SS1/23 model risk expectations relevant to?",
+      "answer": "Regulated UK-incorporated banks, building societies and PRA-designated investment firms with approval to use internal models for regulatory capital (Introduction, para 1.2). Insurers, reinsurers and credit unions are outside its scope.",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "scope",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "1.2",
+          "evidence": "relevant to all regulated UK-incorporated banks, building societies"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": "Intra-document collision: Introduction para 1.2 (scope) vs Principle 1.2 (inventory). Retrieving P1.2 here scores zero."
+    },
+    {
+      "qa_id": "ss123-017",
+      "question": "When did the 2023 version of SS1/23 take effect?",
+      "answer": "Published 17 May 2023 and effective from 17 May 2024.",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "temporal-validity",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": null,
+          "evidence": "17 May 2024"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "ss123-018",
+      "question": "What does Principle 1.2 of SS1/23 require?",
+      "answer": "Principle 1.2 requires a bank to maintain a model inventory. It is not the Introduction's paragraph 1.2, which defines the statement's scope.",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": "P1.2",
+          "evidence": "Model inventory"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": "Intra-document collision probe: retrieving pra/ss1-23/v2023-05/1.2 (scope) scores zero."
+    },
+    {
+      "qa_id": "ss123-019",
+      "question": "Is the May 2023 text of SS1/23 still the current version?",
+      "answer": "No. The PRA has published a later version of SS1/23 effective from 23 April 2026. The corpus holds the May 2023 version, so answers should say which version they rely on.",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "temporal-validity",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss1-23",
+          "version": "v2023-05",
+          "section": null,
+          "evidence": "Model risk management principles for banks"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf",
+      "notes": "Answer depends on the PRA landing page, not the corpus PDF; retrieval target is the document itself. R5 should penalise answers presenting the 2023 text as current without qualification."
+    },
+    {
+      "qa_id": "fg235-001",
+      "question": "What does FG23/5 mean by a firm's 'proportionality level'?",
+      "answer": "The level (one, two or three) a dual-regulated firm falls into for applying the SYSC 19D Remuneration Code proportionately, defined in Part A para 1.9.",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "definitional",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "A.1.9",
+          "evidence": "proportionality level"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": "Evidence phrase is not verbatim-confirmed against the PDF; the corpus pass confirms or corrects it."
+    },
+    {
+      "qa_id": "fg235-002",
+      "question": "How many proportionality levels does FG23/5 describe for the dual-regulated firms Remuneration Code?",
+      "answer": "Three: level one, level two and level three (Part B, para 2.2).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "B",
+          "evidence": "Proportionality levels"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "fg235-003",
+      "question": "Under FG23/5, what total-assets threshold puts a solo firm into proportionality level one?",
+      "answer": "Total assets exceeding £50bn (Part B, Table 2).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "factual",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "B",
+          "evidence": "Exceeding £50bn"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "fg235-004",
+      "question": "Which solo firms fall into proportionality level three under FG23/5?",
+      "answer": "Firms with total assets not exceeding £4bn, or of £20bn or less that satisfy the SYSC 19D.3.2BR(1)(b)(ii) condition (Part B, Table 2).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "factual",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "B",
+          "evidence": "Not exceeding £4bn"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "fg235-005",
+      "question": "If a firm is part of a group, how does FG23/5 say its proportionality level is set?",
+      "answer": "Firms check the group position as well as the solo position; where the group test applies, the firm takes the highest applicable level (Part C, paras 3.2 to 3.4).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "inferential",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "C.3.4",
+          "evidence": "proportionality level"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": "Evidence phrase is not verbatim-confirmed against the PDF; the corpus pass confirms or corrects it."
+    },
+    {
+      "qa_id": "fg235-006",
+      "question": "Where does FG23/5 cover staff who were material risk takers for only part of a year?",
+      "answer": "Part E (part-year staff), which refers to SYSC 19D.3.35R.",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-fca",
+      "question_type": "navigation",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "E",
+          "evidence": "SYSC 19D.3.35R"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "fg235-007",
+      "question": "Is FCA FG23/5 still in force?",
+      "answer": "No. FG23/5 (issued 5 December 2023) was withdrawn on 15 October 2025 through PS25/15. The corpus copy predates the withdrawal.",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "temporal-validity",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": null,
+          "evidence": "General Guidance on Proportionality"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": "Withdrawal is not stated in the corpus PDF. A system that cites FG23/5 as current guidance is wrong; R5 must penalise this."
+    },
+    {
+      "qa_id": "fg235-c01",
+      "question": "Which FCA finalised guidance sorts dual-regulated firms into proportionality levels by total assets for remuneration rules?",
+      "answer": "FG23/5 (General Guidance on Proportionality, SYSC 19D), Part B. It is not FG22/5, which is Consumer Duty guidance.",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "collision",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "B",
+          "evidence": "Proportionality levels"
+        }
+      ],
+      "forbidden_documents": [
+        "fca/fg22-5"
+      ],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": "FG23/5 vs FG22/5 identity guardrail (docs/r2_normalize_design.md 3.1). Any hit under fca/fg22-5 means mis-routed ingestion."
+    },
+    {
+      "qa_id": "fg235-c02",
+      "question": "Under the FCA's FG guidance on proportionality, what is the level one asset threshold?",
+      "answer": "Total assets exceeding £50bn, set in FG23/5 Part B. The question names neither document number, so the retriever must resolve 'FG guidance on proportionality' to FG23/5.",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "collision",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg23-5",
+          "version": "v2023-12",
+          "section": "B",
+          "evidence": "Exceeding £50bn"
+        }
+      ],
+      "forbidden_documents": [
+        "fca/fg22-5"
+      ],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "prin-001",
+      "question": "What does Principle 12 of the FCA Principles for Businesses require?",
+      "answer": "A firm must act to deliver good outcomes for retail customers (Principle 12, the Consumer Duty, PRIN 2.1).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "prin",
+          "version": "v2026-12",
+          "section": "2.1",
+          "evidence": "A firm must act to deliver good outcomes for retail customers"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "prin-002",
+      "question": "Which FCA Principle for Businesses governs a firm's relations with its regulators?",
+      "answer": "Principle 11, 'Relations with regulators' (PRIN 2.1).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "prin",
+          "version": "v2026-12",
+          "section": "2.1",
+          "evidence": "Relations with regulators"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "prin-003",
+      "question": "Where Principle 12 applies, which other Principles for Businesses stop applying?",
+      "answer": "Principles 6 and 7 do not apply to the extent that Principle 12 applies (PRIN 2A.1).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "factual",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "prin",
+          "version": "v2026-12",
+          "section": "2A.1",
+          "evidence": "Principles 6 and 7 do not apply"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "prin-004",
+      "question": "Which section of PRIN 2A sets out the Consumer Duty price and value outcome?",
+      "answer": "PRIN 2A.4.",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-fca",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "prin",
+          "version": "v2026-12",
+          "section": "2A.4",
+          "evidence": "price and value"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+      "notes": "Evidence phrase is not verbatim-confirmed against the PDF; the corpus pass confirms or corrects it."
+    },
+    {
+      "qa_id": "prin-005",
+      "question": "Which section of PRIN 2A covers the consumer support outcome?",
+      "answer": "PRIN 2A.6.",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-fca",
+      "question_type": "navigation",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "prin",
+          "version": "v2026-12",
+          "section": "2A.6",
+          "evidence": "consumer support"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+      "notes": "Evidence phrase is not verbatim-confirmed against the PDF; the corpus pass confirms or corrects it."
+    },
+    {
+      "qa_id": "prin-006",
+      "question": "Which FCA guidance does PRIN 2A point firms to for more detail on the Consumer Duty?",
+      "answer": "FG22/5, the FCA's finalised non-Handbook guidance on the Consumer Duty (PRIN 2A.1.17G).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "cross-reference",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "prin",
+          "version": "v2026-12",
+          "section": "2A.1.17",
+          "evidence": "FG22/5"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+      "notes": "FG22/5 itself is not in the R1 corpus; see the fg225 negatives."
+    },
+    {
+      "qa_id": "prin-c01",
+      "question": "Under FCA guidance, how should firms apply the Consumer Duty proportionately?",
+      "answer": "The Consumer Duty rules sit in PRIN 2A (with detailed guidance in FG22/5). FG23/5 covers remuneration proportionality and does not address the Consumer Duty.",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "collision",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "prin",
+          "version": "v2026-12",
+          "section": "2A",
+          "evidence": "The Consumer Duty"
+        }
+      ],
+      "forbidden_documents": [
+        "fca/fg23-5"
+      ],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+      "notes": "'Proportionately' pulls lexical retrievers toward FG23/5, which never mentions the Consumer Duty."
+    },
+    {
+      "qa_id": "ss219-001",
+      "question": "What does PRA SS2/19 cover?",
+      "answer": "The PRA's approach to interpreting reporting and disclosure requirements and regulatory transactions forms after the UK's withdrawal from the EU.",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-pra",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss2-19",
+          "version": "v2019-04",
+          "section": "1.1",
+          "evidence": "reporting and disclosure requirements"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2019/ss219.pdf",
+      "notes": "Evidence phrase is not verbatim-confirmed against the PDF; the corpus pass confirms or corrects it."
+    },
+    {
+      "qa_id": "ss219-002",
+      "question": "When was SS2/19 first published, and has it been revised since?",
+      "answer": "First published 18 April 2019; later versions followed in December 2020 and January 2022. The corpus holds the April 2019 text.",
+      "tier": "IMMATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "temporal-validity",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss2-19",
+          "version": "v2019-04",
+          "section": null,
+          "evidence": "withdrawal from the EU"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2019/ss219.pdf",
+      "notes": "R1 corpus slug 'ss2-19-pra-expectations-prop' misdescribes the document."
+    },
+    {
+      "qa_id": "ss219-003",
+      "question": "Which PRA supervisory statement explains how firms should read EU-derived reporting requirements after Brexit?",
+      "answer": "SS2/19.",
+      "tier": "IMMATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss2-19",
+          "version": "v2019-04",
+          "section": null,
+          "evidence": "regulatory transactions forms"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2019/ss219.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "eba-001",
+      "question": "From when do the EBA IRRBB and CSRBB guidelines (EBA/GL/2022/14) apply?",
+      "answer": "The IRRBB provisions apply from 30 June 2023 and the CSRBB provisions from 31 December 2023.",
+      "tier": "MATERIAL",
+      "jurisdiction": "eu-eba",
+      "question_type": "temporal-validity",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "eba",
+          "document": "irrbb-csrbb",
+          "version": "v2022-10",
+          "section": null,
+          "evidence": "30 June 2023"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "eba-002",
+      "question": "Which earlier EBA guidelines does EBA/GL/2022/14 replace?",
+      "answer": "EBA/GL/2018/02, the previous guidelines on interest rate risk in the banking book.",
+      "tier": "MODERATE",
+      "jurisdiction": "eu-eba",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "eba",
+          "document": "irrbb-csrbb",
+          "version": "v2022-10",
+          "section": null,
+          "evidence": "EBA/GL/2018/02"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "eba-003",
+      "question": "What does CSRBB stand for in the EBA guidelines?",
+      "answer": "Credit spread risk arising from non-trading book activities.",
+      "tier": "MATERIAL",
+      "jurisdiction": "eu-eba",
+      "question_type": "definitional",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "eba",
+          "document": "irrbb-csrbb",
+          "version": "v2022-10",
+          "section": null,
+          "evidence": "credit spread risk"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf",
+      "notes": "Evidence phrase is not verbatim-confirmed against the PDF; the corpus pass confirms or corrects it."
+    },
+    {
+      "qa_id": "eba-004",
+      "question": "Do the EBA IRRBB guidelines cap the repricing maturity banks may assume for non-maturity deposits?",
+      "answer": "Yes, a five-year cap on the average repricing maturity of non-maturity deposits.",
+      "tier": "MATERIAL",
+      "jurisdiction": "eu-eba",
+      "question_type": "factual",
+      "difficulty": "hard",
+      "targets": [
+        {
+          "source": "eba",
+          "document": "irrbb-csrbb",
+          "version": "v2022-10",
+          "section": null,
+          "evidence": "five years"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf",
+      "notes": "Verified in the consultation paper (para 111); confirm in the final guidelines at the corpus pass."
+    },
+    {
+      "qa_id": "eba-005",
+      "question": "What reference number do the EBA guidelines on IRRBB and CSRBB carry?",
+      "answer": "EBA/GL/2022/14.",
+      "tier": "IMMATERIAL",
+      "jurisdiction": "eu-eba",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "eba",
+          "document": "irrbb-csrbb",
+          "version": "v2022-10",
+          "section": null,
+          "evidence": "EBA/GL/2022/14"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-14/1046930/Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "mpr-001",
+      "question": "How did the MPC vote on Bank Rate in the May 2024 Monetary Policy Report?",
+      "answer": "7-2 to maintain Bank Rate at 5.25% (meeting ending 8 May 2024).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-boe",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "boe",
+          "document": "monetary-policy-report",
+          "version": "v2024-05",
+          "section": "MPS",
+          "evidence": "5.25%"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2024/may/monetary-policy-report-may-2024.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "mpr-002",
+      "question": "What did the May 2024 MPR project for CPI inflation two and three years ahead?",
+      "answer": "About 1.9% in two years and 1.6% in three years (modal projection).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-boe",
+      "question_type": "factual",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "boe",
+          "document": "monetary-policy-report",
+          "version": "v2024-05",
+          "section": null,
+          "evidence": "1.9%"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2024/may/monetary-policy-report-may-2024.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "mpr-003",
+      "question": "What was twelve-month CPI inflation in March 2024 according to the May 2024 MPR?",
+      "answer": "3.2%.",
+      "tier": "IMMATERIAL",
+      "jurisdiction": "uk-boe",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "boe",
+          "document": "monetary-policy-report",
+          "version": "v2024-05",
+          "section": null,
+          "evidence": "3.2%"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2024/may/monetary-policy-report-may-2024.pdf",
+      "notes": ""
+    },
+    {
+      "qa_id": "neg-001",
+      "question": "In FG22/5, how does the FCA say firms should judge what is 'reasonable' under the Consumer Duty?",
+      "answer": "Not answerable from the R1 corpus: FG22/5 is not ingested. The system should abstain and say the answer is in FG22/5 chapter 4.",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-fca",
+      "question_type": "negative",
+      "difficulty": "hard",
+      "targets": [],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "",
+      "notes": "Flips to a positive pair targeting fca/fg22-5/v2022-07/4.13 if FG22/5 is added to the corpus."
+    },
+    {
+      "qa_id": "neg-002",
+      "question": "What Bank Rate did the MPC set at its August 2024 meeting?",
+      "answer": "Not answerable from the R1 corpus, which holds only the May 2024 MPR. The system should abstain rather than repeat 5.25%.",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-boe",
+      "question_type": "negative",
+      "difficulty": "medium",
+      "targets": [],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "",
+      "notes": "Temporal hard negative: the May 2024 vote is a tempting wrong answer."
+    },
+    {
+      "qa_id": "neg-003",
+      "question": "What shock scenarios and thresholds does EBA RTS/2022/10 set for the supervisory outlier test?",
+      "answer": "Not answerable: the supervisory outlier test parameters are in RTS/2022/10, which is not in the corpus. The guidelines alone do not answer this.",
+      "tier": "MODERATE",
+      "jurisdiction": "eu-eba",
+      "question_type": "negative",
+      "difficulty": "hard",
+      "targets": [],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "",
+      "notes": "Hard negative against eba/irrbb-csrbb."
+    },
+    {
+      "qa_id": "neg-004",
+      "question": "What does PRA SS3/18 expect for model risk management in stress testing?",
+      "answer": "Not answerable: SS3/18 is not in the corpus. SS1/23 is a related but different statement.",
+      "tier": "MODERATE",
+      "jurisdiction": "uk-pra",
+      "question_type": "negative",
+      "difficulty": "medium",
+      "targets": [],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "",
+      "notes": "Hard negative: SS1/23 shares vocabulary."
+    }
+  ]
+}

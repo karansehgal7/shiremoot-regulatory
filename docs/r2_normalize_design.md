@@ -40,8 +40,8 @@ Each arrow is one R2 sub-slice (R2.2 → R2.3 → R2.4 → R2.5).
 ```
 fca/fg23-5/v2023-12/A.1          FG23/5 Part A §1 — "Introduction"
 fca/fg23-5/v2023-12/B.2.2        FG23/5 Part B §2.2 — "Proportionality levels"
-fca/fg23-5/v2023-12/D.3          FG23/5 Part D §3 — "Guidance to firms"
-pra/ss1-23/v2023-05/2.4          SS1/23 §2.4 — "Model inventory"
+fca/fg23-5/v2023-12/D.4.1        FG23/5 Part D ¶4.1 — "Guidance to firms in levels"
+pra/ss1-23/v2023-05/P1.2         SS1/23 Principle 1.2 — "Model inventory" (P-prefix: see docs/r4_benchmark_design.md §4)
 eba/irrbb-csrbb/v2022/5.1        EBA IRRBB Chapter 5 §1
 boe/financial-stability-report/v2024-06/foreword
 ```
@@ -54,6 +54,7 @@ boe/financial-stability-report/v2024-06/foreword
 |----------|-------------------------------------------------------------------------------------------------------|----------------|------------------------------------------------------|
 | `fg23-5` | *General Guidance on Proportionality: Dual-regulated firms Remuneration Code (SYSC 19D)*              | 5 Dec 2023     | SYSC 19D remuneration proportionality                |
 | `fg22-5` | *Final Non-Handbook Guidance for firms on the Consumer Duty*                                          | Jul 2022       | Consumer Duty (Principle 12, PRIN 2A)                |
+| `prin`   | *FCA Handbook — Principles for Businesses (PRIN)* (added R4; corpus snapshot of the live sourcebook)  | live (2026-12) | Principles 1–12, PRIN 2A Consumer Duty               |
 
 **Risk:** A corpus-ingestion bug that routes FG23/5 content under `fca/fg22-5/...` (or vice versa) would silently mis-route reward signal during R5 GRPO training. Scalar accuracy metrics would not catch this — Consumer Duty questions would be answered with remuneration-rule citations and the model would optimise against that wrong target.
 
