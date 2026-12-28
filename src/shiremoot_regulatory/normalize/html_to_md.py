@@ -35,7 +35,11 @@ and signals the caller (R2.4 dedup, R2.5 metadata enrichment) to skip
 the page rather than emit empty Markdown.
 
 Dependencies: beautifulsoup4, readability-lxml, markdownify. All pinned
-in the ``[normalize]`` optional-dependencies group.
+in the ``[normalize]`` optional-dependencies group. The ``readability``
+module's missing imports are handled via ``[[tool.mypy.overrides]]`` in
+pyproject.toml so the module type-checks under both ``[dev]``-only (CI)
+and ``[dev,normalize]`` (local dev) installs — no brittle inline ignore
+comments that drift between environments.
 """
 
 from __future__ import annotations
@@ -129,9 +133,13 @@ def html_to_markdown(html_path: Path | str) -> HtmlConversionResult:
     """
     # Local imports to defer heavy deps until actually called; keeps
     # test collection fast when normalize extras are not installed.
+    # readability's missing-import behaviour is handled via a mypy
+    # override in pyproject.toml (not an inline # type: ignore which
+    # drifts between environments where the package is or is not
+    # installed).
     from bs4 import BeautifulSoup
     from markdownify import markdownify as md
-    from readability import Document  # type: ignore[import-untyped]
+    from readability import Document
 
     path = Path(html_path)
 
