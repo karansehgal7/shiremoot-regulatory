@@ -2,7 +2,9 @@
 
 **Status:** LOCKED 26 December 2026 (R2.1 scaffold shipping this PR).
 **Supersedes:** nothing. Extends `docs/research_scope.md` §R2 locked 9 December 2026.
-**Successor PRs:** R2.2 (PR #19) PDF→MD; R2.3 (PR #20) HTML→MD + section-ID parsers; R2.4 (PR #21) dedup + metadata; R2.5 (PR #22) end-to-end pipeline + manifest.
+**Successor PRs (as designed):** R2.2 PDF→MD; R2.3 HTML→MD + section-ID parsers; R2.4 dedup + metadata; R2.5 end-to-end pipeline + manifest.
+
+**As-shipped reconciliation (28 Dec 2026):** the R2.3 and R2.5 scopes were tightened mid-flight and the trailing pieces were silently bumped off each slice. Actually shipped: R2.2 PDF→MD (c1f8352+84b23d0), R2.3 HTML→MD only (0c5ce7c — parse() dropped), R2.4 dedup only (1e72499 — metadata bumped), R2.5 metadata only (3ba2948 — pipeline + manifest dropped). The two dropped pieces land as follow-on slices that complete this design doc's scope: **R2.6 `section_ids.parse()` + FG23/5↔FG22/5 collision refusal** (f6539fb, PR #32) and **R2.7 `pipeline.run_corpus()` + corpus-level `manifest.json`** (this slice). After R2.7 lands, every "Successor PR" row in this doc is served by ≥1 merged commit on main.
 
 ## 0. Why
 
