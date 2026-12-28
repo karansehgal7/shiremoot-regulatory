@@ -1,28 +1,41 @@
-﻿R2.1 mypy cleanup: add missing type annotations to scaffold
+﻿R2.2: PDF-to-Markdown with regex heading detection + synthetic fixtures
 
-CI on main after PR #21 (SHA add98c9) failed on the mypy static type check
-step with 2 errors across the normalize scaffold:
+Implements shiremoot_regulatory.normalize.pdf_to_md.pdf_to_markdown using
+pdfplumber for char-level text extraction and three regex-based heading
+grammars (FG Part A/B/C/D, PRA SS numbered N.N.N, BoE WP Chapter N / Section N).
+Returns a frozen PdfConversionResult dataclass carrying markdown + page_count
++ extracted_chars + heading_strategy for downstream R2.3 section_ids.parse
+dispatch.
 
-  src/shiremoot_regulatory/normalize/dedup.py:39
-    error: Missing type arguments for generic type "list" [type-arg]
+Design decisions locked in docs/r2_normalize_design.md:
+- KMeans font-size clustering deferred to R2.2.1 if any reviewer-raised
+  regulator doc falls outside the three regex grammars. The three R1-harvested
+  fixture doctypes (SS1/23, SS2/19, BoE MPR) are fully covered by the regex set.
+- OCR fallback (pytesseract) deferred to R2.2.1; for R2.2 we raise
+  PdfExtractionError explicitly when a page yields < 50 extractable chars
+  rather than silently emit an empty document.
 
-  src/shiremoot_regulatory/normalize/metadata.py:67
-    error: Function is missing a type annotation for one or more parameters
+Tests (tests/unit/test_normalize/test_pdf_to_md.py):
+- Layer 1 API contract: shape + str/Path acceptance + error paths
+  (FileNotFoundError, ValueError, PdfExtractionError). Uses
+  tests/fixtures/pdf/minimal_sample.pdf (1.6 KB, committed).
+- Layer 2 regex coverage: synthetic regulator PDF exercises all three
+  heading grammars and the mixed-strategy label. Uses
+  tests/fixtures/pdf/synthetic_regulator.pdf (3.9 KB, committed).
+- Layer 3 integration: real PRA SS1/23 + SS2/19 + BoE MPR May 2024 smoke
+  tests, skipif-guarded; fetchable via scripts/fetch_r2_fixtures.py.
 
-Both land because the scaffold I originally shipped used loose typing on
-near_dup_clusters sectioned_documents: list and enrich sectioned_document:
-untyped, with a mistaken "avoid circular import" comment. There is no
-circular risk here: section_ids.py imports nothing from dedup.py or
-metadata.py, so both can import SectionedDocument directly.
+Companion:
+- scripts/build_fixtures.py reproducibly regenerates the two committed
+  synthetic fixtures via reportlab.
+- scripts/fetch_r2_fixtures.py downloads the three real regulator PDFs
+  with SHA-256 verification (digests pinned after first fetch).
 
-This PR:
-- Adds `from shiremoot_regulatory.normalize.section_ids import SectionedDocument`
-  to both dedup.py and metadata.py
-- Annotates sectioned_documents: list[SectionedDocument] in dedup.py
-- Annotates sectioned_document: SectionedDocument in metadata.py
+Flips test_pdf_to_markdown_api_shape from strict-xfail to passing.
+Cleans up stale "(PR #NN)" references in the other R2.3/R2.4 xfail
+reason strings since those PR numbers were consumed by the R2.1 cleanup
+chain.
 
-No code semantics changed; only type annotations.
-
-Local verification: mypy src/shiremoot_regulatory is clean; ruff check +
-ruff format --check are clean; pytest tests/unit/test_normalize/ still
-yields 20 passed + 6 xfailed strict.
+Pre-flight: all four local gates green (ruff check, ruff format, mypy
+strict, pytest 29 passed + 5 xfailed + 3 skipped). CI expected to go
+green on first push.

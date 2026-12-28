@@ -23,7 +23,7 @@ def test_thresholds_match_design_doc() -> None:
     assert CROSS_SOURCE_JACCARD_THRESHOLD > SAME_SOURCE_JACCARD_THRESHOLD
 
 
-@pytest.mark.xfail(reason="near_dup_clusters lands in R2.4 (PR #21)", strict=True)
+@pytest.mark.xfail(reason="near_dup_clusters lands in R2.4", strict=True)
 def test_near_dup_clusters_api_shape() -> None:
     clusters = near_dup_clusters([])
     assert clusters == []
