@@ -40,7 +40,7 @@ def test_doctype_prefix_map_has_no_duplicate_values() -> None:
     assert len(DOCTYPE_PREFIX_MAP) == len(set(DOCTYPE_PREFIX_MAP.keys()))
 
 
-@pytest.mark.xfail(reason="enrich() lands in R2.4 (PR #21)", strict=True)
+@pytest.mark.xfail(reason="enrich() lands in R2.4", strict=True)
 def test_enrich_api_shape() -> None:
     result = enrich(None)
     assert result.jurisdiction in {"uk-pra", "uk-fca", "eu-eba", "uk-boe"}

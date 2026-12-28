@@ -87,7 +87,7 @@ def test_validate_schema_rejects_malformed_version() -> None:
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.xfail(reason="parse() lands in R2.3 (PR #20)", strict=True)
+@pytest.mark.xfail(reason="parse() lands in R2.3", strict=True)
 def test_fg235_parts_abcd_extracted_from_sample_markdown() -> None:
     """Minimal smoke test for FG23/5 Part A/B/C/D section extraction.
 
@@ -108,7 +108,7 @@ def test_fg235_parts_abcd_extracted_from_sample_markdown() -> None:
     assert "D.3" in doc.sections
 
 
-@pytest.mark.xfail(reason="parse() lands in R2.3 (PR #20)", strict=True)
+@pytest.mark.xfail(reason="parse() lands in R2.3", strict=True)
 def test_fg235_never_collides_with_fg225() -> None:
     """CRITICAL IDENTITY INVARIANT — R2.1 docstring guardrail.
 
