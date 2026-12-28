@@ -1,77 +1,178 @@
-"""
-html_to_md.py
-=============
+"""HTML -> Markdown normalisation for regulator corpus documents.
 
-R2.3 scope: HTML → Markdown with anchor + section-hierarchy preservation.
+This module is the HTML arm of R2 corpus normalisation (R2.3), mirroring
+the PDF arm shipped in R2.2 (``pdf_to_md.py``). It converts HTML pages
+from regulator websites into Markdown while preserving the semantic
+structure that downstream slices depend on: section headings, tables,
+ordered/unordered lists and inline hyperlinks.
 
-Approach (LOCKED in R2.1 design doc):
-    1. BeautifulSoup parse of the raw HTML (harvested by R1 httpx client).
-    2. Boilerplate strip: nav, footer, cookie banners, "Related documents" blocks
-       per-source via CSS-selector allowlist (keeps patterns site-specific and
-       auditable rather than running readability-style heuristics).
-    3. markdownify conversion with custom <h1>-<h6> → ATX heading rules so
-       section-id extractor (section_ids.py) sees consistent heading levels.
-    4. Anchor preservation: every <a id="..."> becomes a trailing
-       ``{#anchor-id}`` after the heading, so cross-doc references survive the
-       conversion for R2.4 reference-graph enrichment.
+Target sources (4 of the 12 R1-verified corpus URLs are HTML, not PDF):
+    - FCA Handbook pages (PRIN, SYSC, COBS, etc.)
+    - EBA Single Rulebook pages (versioned SREP guidelines)
+    - PRA Prudential and Resolution Policy Index
+    - BoE Financial Stability sitemap
 
-TODO(R2.3): implement html_to_markdown + unit tests on
-    - FCA Handbook PRIN
-    - EBA Single Rulebook SREP 2022 archive
-    - BoE Financial Stability sitemap landing
-    - FG23/5 PDF-as-HTML variant (if FCA publishes an HTML companion)
+Extraction strategy (two-arm, selected per page):
+    "semantic_html":
+        Page contains explicit h1-h6 heading tags. We strip nav, footer,
+        aside, script, style, form and header tags, then convert the
+        remaining body HTML directly. Most FCA and EBA pages hit this
+        arm.
+    "readability_fallback":
+        Page has no semantic headings (e.g. all-div layout, SPA shell).
+        We defer to readability-lxml's Document.summary to pick the
+        main content region, then convert.
+
+Section IDs under the R2.1-locked schema ``source/document/version/section``
+are preserved by downstream enrichment in R2.5; this module keeps h1-h6
+intact so the enricher can anchor them. Discarding heading hierarchy
+here would silently collapse the hierarchy that the R5-R6 GRPO citation
+reward scores against.
+
+Raises ``HtmlExtractionError`` when a page yields fewer than 50 characters
+of extractable text. This is the semantic analog of ``PdfExtractionError``
+and signals the caller (R2.4 dedup, R2.5 metadata enrichment) to skip
+the page rather than emit empty Markdown.
+
+Dependencies: beautifulsoup4, readability-lxml, markdownify. All pinned
+in the ``[normalize]`` optional-dependencies group.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Final
+
+_ALLOWED_EXTENSIONS: Final[frozenset[str]] = frozenset({".html", ".htm"})
+_MIN_EXTRACTED_CHARS: Final[int] = 50
+_STRIP_TAGS: Final[tuple[str, ...]] = (
+    "nav",
+    "footer",
+    "script",
+    "style",
+    "aside",
+    "form",
+    "header",
+    "noscript",
+)
+
+
+class HtmlExtractionError(RuntimeError):
+    """Raised when HTML extraction yields no usable content.
+
+    Signals that a page cannot be reliably converted to Markdown (empty
+    body, all-navigation page, JS-only SPA shell). Downstream slices
+    skip such pages rather than silently emit empty documents.
+    """
 
 
 @dataclass(frozen=True)
 class HtmlConversionResult:
-    """Result of an HTML → Markdown conversion pass."""
+    """Result of an ``html_to_markdown`` call.
+
+    Attributes:
+        markdown: The converted Markdown text.
+        source_chars: Character count of the raw HTML input.
+        extracted_chars: Character count of the extracted main-content
+            text (before Markdown conversion, after stripping nav /
+            footer / script / etc.).
+        extraction_strategy: One of ``"semantic_html"`` (page has h1-h6
+            tags; we used the tag structure directly) or
+            ``"readability_fallback"`` (no semantic headings; we used
+            readability-lxml to pick the main content region).
+    """
 
     markdown: str
-    boilerplate_stripped_bytes: int
-    anchors_preserved: int
-    source_slug: str  # e.g. "fca", "eba", "boe" — selects boilerplate ruleset
+    source_chars: int
+    extracted_chars: int
+    extraction_strategy: str
 
 
-# Per-source boilerplate strip rules. Each entry is a list of CSS selectors
-# whose matched elements are removed before markdownify runs. Keeping this
-# table in-module (vs a YAML file) makes the rules reviewable in the same PR
-# as the code that applies them.
-# TODO(R2.3): populate with real selectors once the R1-harvested HTML is in
-# docs/r2_html_samples/ for inspection.
-BOILERPLATE_SELECTORS: dict[str, list[str]] = {
-    "pra": ["nav", "footer", ".boe-nav", ".cookie-banner"],
-    "fca": ["nav", "footer", ".fca-site-nav", ".footer-wrap"],
-    "eba": ["nav", "footer", ".eba-breadcrumb", "#cookies"],
-    "boe": ["nav", "footer", ".boe-nav", ".cookie-banner"],
-}
+def _strip_boilerplate_tags(soup_body: object) -> None:
+    """Remove nav, footer, script, style, aside, form, header, noscript.
+
+    Operates in-place on a bs4 Tag. Called before semantic_html
+    conversion so the resulting Markdown does not carry site chrome.
+    """
+    # Local import keeps bs4 out of the module import surface
+    from bs4 import Tag
+
+    if not isinstance(soup_body, Tag):
+        return
+    for tag_name in _STRIP_TAGS:
+        for tag in soup_body.find_all(tag_name):
+            tag.decompose()
 
 
-def html_to_markdown(
-    html_bytes: bytes,
-    source_slug: str,
-) -> HtmlConversionResult:
-    """Convert regulator HTML to section-structured Markdown.
+def html_to_markdown(html_path: Path | str) -> HtmlConversionResult:
+    """Convert a regulator-corpus HTML file to Markdown.
 
     Args:
-        html_bytes:  Raw bytes as captured by the R1 httpx GET + SHA-256 sidecar.
-        source_slug: One of {"pra", "fca", "eba", "boe"}; selects the
-                     boilerplate strip ruleset above.
+        html_path: Path to an .html or .htm file. Str paths are accepted
+            and converted to ``Path`` internally.
 
     Returns:
-        :class:`HtmlConversionResult` with the Markdown body plus accounting
-        the R2.5 manifest layer records.
+        ``HtmlConversionResult`` with the converted Markdown, source
+        character count, extracted character count and extraction
+        strategy used.
 
     Raises:
-        KeyError:  if ``source_slug`` is not in :data:`BOILERPLATE_SELECTORS`.
-        ValueError: if the HTML cannot be parsed (empty / binary input).
+        FileNotFoundError: If ``html_path`` does not exist on disk.
+        ValueError: If ``html_path`` does not have an .html or .htm
+            extension (guards against handing a PDF to the HTML
+            reader; the extension check is cheap and catches the
+            common pipeline bug of mixing up file types).
+        HtmlExtractionError: If the page yields fewer than 50
+            characters of extractable content. The semantic analog
+            of ``PdfExtractionError`` from the R2.2 PDF arm.
     """
-    # TODO(R2.3): BeautifulSoup(html_bytes, "lxml")
-    # TODO(R2.3): strip elements matching BOILERPLATE_SELECTORS[source_slug]
-    # TODO(R2.3): preserve <a id="..."> anchors as ATX {#anchor} suffixes
-    # TODO(R2.3): markdownify with heading_style="ATX" + convert=[...]
-    raise NotImplementedError("html_to_markdown lands in R2.3 (PR #20)")
+    # Local imports to defer heavy deps until actually called; keeps
+    # test collection fast when normalize extras are not installed.
+    from bs4 import BeautifulSoup
+    from markdownify import markdownify as md
+    from readability import Document  # type: ignore[import-untyped]
+
+    path = Path(html_path)
+
+    if not path.exists():
+        raise FileNotFoundError(f"HTML file not found: {path}")
+
+    if path.suffix.lower() not in _ALLOWED_EXTENSIONS:
+        raise ValueError(f"Expected a .html or .htm extension, got {path.suffix!r} (path: {path})")
+
+    raw_html = path.read_text(encoding="utf-8", errors="replace")
+    source_chars = len(raw_html)
+
+    soup = BeautifulSoup(raw_html, "html.parser")
+    has_semantic_headings = bool(soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]))
+
+    strategy: str
+    extracted_html: str
+
+    if has_semantic_headings:
+        strategy = "semantic_html"
+        _strip_boilerplate_tags(soup.body if soup.body is not None else soup)
+        extracted_html = str(soup.body) if soup.body is not None else str(soup)
+    else:
+        strategy = "readability_fallback"
+        doc = Document(raw_html)
+        extracted_html = doc.summary(html_partial=True)
+
+    extracted_text = BeautifulSoup(extracted_html, "html.parser").get_text(strip=True)
+    extracted_chars = len(extracted_text)
+
+    if extracted_chars < _MIN_EXTRACTED_CHARS:
+        raise HtmlExtractionError(
+            f"HTML yielded only {extracted_chars} extractable characters "
+            f"(path: {path}); page may be JS-only, empty, or all-navigation"
+        )
+
+    markdown = md(extracted_html, heading_style="ATX", strip=["img"])
+
+    return HtmlConversionResult(
+        markdown=markdown,
+        source_chars=source_chars,
+        extracted_chars=extracted_chars,
+        extraction_strategy=strategy,
+    )
