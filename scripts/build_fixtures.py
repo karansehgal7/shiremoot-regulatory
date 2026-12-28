@@ -139,8 +139,7 @@ def build_synthetic_regulator_sample() -> None:
         _heading("Part D: Guidance to firms in particular proportionality level", h1),
         Spacer(1, 6),
         _body(
-            "Level 1 firms are expected to apply the full set of rules without "
-            "modification.",
+            "Level 1 firms are expected to apply the full set of rules without modification.",
             body,
         ),
     ]

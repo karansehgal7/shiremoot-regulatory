@@ -92,8 +92,18 @@ def test_pdf_to_markdown_raises_on_blank_pdf(tmp_path: Path) -> None:
 
     OCR fallback that would recover scanned PDFs lives in R2.2.1; for R2.2
     we surface the failure explicitly rather than silently emit an empty doc.
+
+    ``reportlab`` is used only here to synthesise a blank PDF on the fly;
+    it is NOT a runtime dependency of the package and NOT in ``[dev]``
+    extras (it is only needed when regenerating committed fixtures via
+    ``scripts/build_fixtures.py``). We ``importorskip`` so CI stays green
+    on a clean ``pip install -e ".[dev]"`` while still exercising the
+    code path for devs who have reportlab installed locally.
     """
-    # Build a 1-page PDF with only two space characters on it
+    pytest.importorskip(
+        "reportlab",
+        reason="reportlab not installed; install via `pip install reportlab` to run this test",
+    )
     from reportlab.lib.pagesizes import A4
     from reportlab.pdfgen import canvas
 
@@ -154,8 +164,7 @@ def test_pdf_to_markdown_on_synthetic_reports_mixed_strategy() -> None:
 @pytest.mark.skipif(
     not _SS1_23_PDF.exists(),
     reason=(
-        "PRA SS1/23 fixture missing - download locally via "
-        "`python scripts/fetch_r2_fixtures.py`"
+        "PRA SS1/23 fixture missing - download locally via `python scripts/fetch_r2_fixtures.py`"
     ),
 )
 def test_pdf_to_markdown_on_pra_ss1_23() -> None:
@@ -174,8 +183,7 @@ def test_pdf_to_markdown_on_pra_ss1_23() -> None:
 @pytest.mark.skipif(
     not _SS2_19_PDF.exists(),
     reason=(
-        "PRA SS2/19 fixture missing - download locally via "
-        "`python scripts/fetch_r2_fixtures.py`"
+        "PRA SS2/19 fixture missing - download locally via `python scripts/fetch_r2_fixtures.py`"
     ),
 )
 def test_pdf_to_markdown_on_pra_ss2_19() -> None:
