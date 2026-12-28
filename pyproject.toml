@@ -155,3 +155,7 @@ markers = [
 [[tool.mypy.overrides]]
 module = ["readability.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["datasketch.*"]
+ignore_missing_imports = true
