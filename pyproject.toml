@@ -159,3 +159,11 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 module = ["datasketch.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["faiss.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*"]
+ignore_missing_imports = true
