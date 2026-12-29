@@ -18,8 +18,8 @@ def test_default_path_exists() -> None:
     assert DEFAULT_SEED_PATH.is_file()
 
 
-def test_fifty_pairs(seed: list[BenchmarkQAPair]) -> None:
-    assert len(seed) == 50
+def test_expected_seed_size(seed: list[BenchmarkQAPair]) -> None:
+    assert len(seed) == 54
 
 
 def test_all_four_tiers_present_and_h_r6_powered(seed: list[BenchmarkQAPair]) -> None:

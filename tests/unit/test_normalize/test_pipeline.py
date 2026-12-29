@@ -440,11 +440,11 @@ def test_default_normalize_rejects_unsupported_type(tmp_path: Path) -> None:
 
 
 def test_corpus_targets_shape() -> None:
-    """Six pipeline-processable documents with no index pages mixed in."""
-    assert len(CORPUS_DOCUMENT_TARGETS) == 6
+    """Nine pipeline-processable documents with no index pages mixed in."""
+    assert len(CORPUS_DOCUMENT_TARGETS) == 9
     sources = {t.source for t in CORPUS_DOCUMENT_TARGETS}
     assert sources == {"pra", "fca", "eba", "boe"}
-    # All six are PDFs in the current R1 target set (index pages excluded).
+    # All nine are PDFs in the current R1 target set (index pages excluded).
     assert all(t.expected_type == "pdf" for t in CORPUS_DOCUMENT_TARGETS)
 
 

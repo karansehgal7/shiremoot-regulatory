@@ -146,11 +146,32 @@ CORPUS_DOCUMENT_TARGETS: list[CorpusDocumentTarget] = [
     ),
     CorpusDocumentTarget(
         source="pra",
+        document="ss1-23",
+        version="v2026-04",
+        url=(
+            "https://www.bankofengland.co.uk/-/media/boe/files/"
+            "prudential-regulation/supervisory-statement/2026/"
+            "ss123-april-2026.pdf"
+        ),
+        expected_type="pdf",
+    ),
+    CorpusDocumentTarget(
+        source="pra",
         document="ss2-19",
         version="v2019-04",
         url=(
             "https://www.bankofengland.co.uk/-/media/boe/files/"
             "prudential-regulation/supervisory-statement/2019/ss219.pdf"
+        ),
+        expected_type="pdf",
+    ),
+    CorpusDocumentTarget(
+        source="pra",
+        document="ss2-21",
+        version="v2021-03",
+        url=(
+            "https://www.bankofengland.co.uk/-/media/boe/files/"
+            "prudential-regulation/supervisory-statement/2021/ss221.pdf"
         ),
         expected_type="pdf",
     ),
@@ -166,6 +187,13 @@ CORPUS_DOCUMENT_TARGETS: list[CorpusDocumentTarget] = [
         document="fg23-5",
         version="v2023-12",
         url="https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+        expected_type="pdf",
+    ),
+    CorpusDocumentTarget(
+        source="fca",
+        document="fg22-5",
+        version="v2022-07",
+        url="https://www.fca.org.uk/publication/finalised-guidance/fg22-05.pdf",
         expected_type="pdf",
     ),
     CorpusDocumentTarget(
