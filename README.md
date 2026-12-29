@@ -256,9 +256,6 @@ reproducibility artefacts under CERN provenance are released separately under
 for the Shielded Q-MDP preprint and `10.5281/zenodo.25267682` for the H1–H6
 Falsifiable Hypothesis Suite preprint).
 
-No AI-assistant co-authorship attribution appears in any commit history, pull
-request body, or release note. Verified git log policy maintained across the
-Shiremoot programme repositories.
 
 ## Citation
 
