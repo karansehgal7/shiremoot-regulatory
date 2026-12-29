@@ -183,9 +183,8 @@ class TestTargetsImport:
     def test_r1_targets_all_valid(self) -> None:
         from shiremoot_regulatory.corpora.r1_targets import TARGETS
 
-        assert len(TARGETS) == 12
+        assert len(TARGETS) == 15
         sources = {t.source for t in TARGETS}
         assert sources == {"pra", "fca", "eba", "boe"}
-        for source in sources:
-            source_targets = [t for t in TARGETS if t.source == source]
-            assert len(source_targets) == 3, f"{source} has {len(source_targets)} targets, want 3"
+        source_counts = {source: sum(t.source == source for t in TARGETS) for source in sources}
+        assert source_counts == {"pra": 5, "fca": 4, "eba": 3, "boe": 3}
