@@ -25,7 +25,7 @@ TARGETS: list[ProbeTarget] = [
     ),
     ProbeTarget(
         source="pra",
-        slug="ss2-19-pra-expectations-prop",
+        slug="ss2-19-brexit-reporting-interpretation",
         url="https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2019/ss219.pdf",
         expected_type="pdf",
     ),
@@ -90,6 +90,25 @@ TARGETS: list[ProbeTarget] = [
         source="boe",
         slug="mpr-2024-may",
         url="https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2024/may/monetary-policy-report-may-2024.pdf",
+        expected_type="pdf",
+    ),
+    # Added in R1 touch extended (29 Dec 2026) -- Governance Registry unblock
+    ProbeTarget(
+        source="fca",
+        slug="fg22-5-finalised-guidance",
+        url="https://www.fca.org.uk/publication/finalised-guidance/fg22-05.pdf",
+        expected_type="pdf",
+    ),
+    ProbeTarget(
+        source="pra",
+        slug="ss1-23-model-risk-v2026-04",
+        url="https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2026/ss123-april-2026.pdf",
+        expected_type="pdf",
+    ),
+    ProbeTarget(
+        source="pra",
+        slug="ss2-21-outsourcing-tpr",
+        url="https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2021/ss221.pdf",
         expected_type="pdf",
     ),
 ]

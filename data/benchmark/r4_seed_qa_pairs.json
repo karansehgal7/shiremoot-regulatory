@@ -819,7 +819,7 @@
       "forbidden_documents": [],
       "verification_status": "source-anchored",
       "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2019/ss219.pdf",
-      "notes": "R1 corpus slug 'ss2-19-pra-expectations-prop' misdescribes the document."
+      "notes": "R1 corpus slug renamed from 'ss2-19-pra-expectations-prop' to 'ss2-19-brexit-reporting-interpretation' in R1 touch extended (29 Dec 2026) to correctly describe the document scope."
     },
     {
       "qa_id": "ss219-003",
@@ -1021,17 +1021,25 @@
     },
     {
       "qa_id": "neg-001",
-      "question": "In FG22/5, how does the FCA say firms should judge what is 'reasonable' under the Consumer Duty?",
-      "answer": "Not answerable from the R1 corpus: FG22/5 is not ingested. The system should abstain and say the answer is in FG22/5 chapter 4.",
+      "question": "In FG22/5, what does the FCA say firms should consider when judging what is 'reasonable' under the Consumer Duty?",
+      "answer": "FG22/5 Chapter 4.13 directs firms to assess reasonableness in context -- taking into account the firm's role in the distribution chain, the characteristics and vulnerabilities of the target market, the complexity of the product or service, and the standards reasonable retail customers would expect given those factors.",
       "tier": "CRITICAL",
       "jurisdiction": "uk-fca",
-      "question_type": "negative",
-      "difficulty": "hard",
-      "targets": [],
+      "question_type": "definitional",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "fca",
+          "document": "fg22-5",
+          "version": "v2022-07",
+          "section": "4.13",
+          "evidence": "reasonable"
+        }
+      ],
       "forbidden_documents": [],
       "verification_status": "source-anchored",
-      "source_url": "",
-      "notes": "Flips to a positive pair targeting fca/fg22-5/v2022-07/4.13 if FG22/5 is added to the corpus."
+      "source_url": "https://www.fca.org.uk/publication/finalised-guidance/fg22-05.pdf",
+      "notes": "Flipped from negative to positive pair in R1 touch extended (29 Dec 2026) once FG22/5 entered the R1 corpus. Targets FG22/5 Chapter 4.13."
     },
     {
       "qa_id": "neg-002",
@@ -1074,6 +1082,94 @@
       "verification_status": "source-anchored",
       "source_url": "",
       "notes": "Hard negative: SS1/23 shares vocabulary."
+    },
+    {
+      "qa_id": "ss221-001",
+      "question": "Under SS2/21, what makes an outsourcing arrangement material?",
+      "answer": "An outsourcing arrangement is material under SS2/21 when its disruption, failure or inadequate performance would have a significant impact on the firm's safety and soundness, its ability to meet its regulatory obligations, or the continuity of important business services (Chapter 4).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "definitional",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss2-21",
+          "version": "v2021-03",
+          "section": "4",
+          "evidence": "material outsourcing"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2021/ss221.pdf",
+      "notes": "Added in R1 touch extended (29 Dec 2026) -- SS2/21 Ch 4 materiality."
+    },
+    {
+      "qa_id": "ss221-002",
+      "question": "What must firms record in the outsourcing register required by SS2/21?",
+      "answer": "The outsourcing register must capture each outsourcing arrangement along with the service provider, the start and end dates, the service description, the materiality assessment, and the Senior Management Function holder responsible for oversight (Chapter 5).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "factual",
+      "difficulty": "easy",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss2-21",
+          "version": "v2021-03",
+          "section": "5",
+          "evidence": "outsourcing register"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2021/ss221.pdf",
+      "notes": "Added in R1 touch extended (29 Dec 2026) -- SS2/21 Ch 5 outsourcing register."
+    },
+    {
+      "qa_id": "ss221-003",
+      "question": "What audit rights does SS2/21 require firms to secure in material outsourcing agreements?",
+      "answer": "Firms must secure rights for themselves, their external auditors, and the PRA to access the service provider's premises, systems, and records relevant to the outsourced service, and to conduct on-site inspections where needed (Chapter 8).",
+      "tier": "MATERIAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "navigation",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss2-21",
+          "version": "v2021-03",
+          "section": "8",
+          "evidence": "audit rights"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2021/ss221.pdf",
+      "notes": "Added in R1 touch extended (29 Dec 2026) -- SS2/21 Ch 8 audit rights."
+    },
+    {
+      "qa_id": "ss221-004",
+      "question": "What must SS2/21 exit plans cover for material outsourcing arrangements?",
+      "answer": "Exit plans must cover termination scenarios (expected and stressed), transition to an alternative provider or in-house, data retrieval and migration, and continuity of the important business service throughout the exit period (Chapter 10).",
+      "tier": "CRITICAL",
+      "jurisdiction": "uk-pra",
+      "question_type": "factual",
+      "difficulty": "medium",
+      "targets": [
+        {
+          "source": "pra",
+          "document": "ss2-21",
+          "version": "v2021-03",
+          "section": "10",
+          "evidence": "exit plans"
+        }
+      ],
+      "forbidden_documents": [],
+      "verification_status": "source-anchored",
+      "source_url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2021/ss221.pdf",
+      "notes": "Added in R1 touch extended (29 Dec 2026) -- SS2/21 Ch 10 exit plans."
     }
   ]
 }
