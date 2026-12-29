@@ -81,6 +81,28 @@ _BOE_CHAPTER_RE = re.compile(
     r"^(Chapter|Section)\s+(\d+)",
     flags=re.MULTILINE,
 )
+# PRA SS1/23 Principle headings. Without promoting these, section_ids._pra_ss_grammar
+# never flips state["in_principles"] = True, so Principle 1.2 (model inventory)
+# emits as plain "1.2" instead of "P1.2" and collides with Introduction paragraph 1.2
+# (scope). The P-prefix convention locked 28 Dec 2026 depends on this promotion.
+_PRA_PRINCIPLE_RE = re.compile(
+    r"^(Principle\s+\d+)\b",
+    flags=re.MULTILINE,
+)
+# FCA PRIN sections with letter-containing prefixes: "2A.1", "2A.4.6", "2A.1.17".
+# Pure-digit paths like "2.1" are already caught by _SS_NUMBERED_RE. This extension
+# catches the Consumer Duty (PRIN 2A) and related alphanumeric handbook sections.
+_FCA_PRIN_ALPHANUM_RE = re.compile(
+    r"^((?:\d+[A-Z])(?:\.\d+)*)\.?\s+(?=[A-Z])",
+    flags=re.MULTILINE,
+)
+# BoE Monetary Policy Report: "Monetary Policy Summary" is the MPS front-matter
+# section referenced in R4 benchmark pair mpr-001. Promoting it to a markdown
+# heading lets _boe_mpr_grammar._MPS_RE emit the "MPS" section id.
+_BOE_MPS_RE = re.compile(
+    r"^(Monetary\s+Policy\s+Summary)\b",
+    flags=re.MULTILINE | re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -109,14 +131,21 @@ class PdfExtractionError(RuntimeError):
 
 
 def _annotate_headings(body: str) -> tuple[str, HeadingStrategy]:
-    """Inject ATX ``#`` heading markers based on the three regulator grammars.
+    """Inject ATX ``#`` heading markers based on the regulator grammars.
 
     Returns the annotated body and the ``HeadingStrategy`` label describing
-    which grammar(s) matched.
+    which grammar family(ies) matched. Six promoter regexes run, grouped into
+    three strategy families: ``fg_part`` (FCA FG + FCA PRIN alphanumeric),
+    ``ss_numbered`` (PRA SS numeric + PRA Principle), ``boe_chapter``
+    (BoE Chapter/Section + BoE MPS). More than one family firing yields
+    ``mixed``; none firing yields ``none``.
     """
     fg_hit = bool(_FG_PART_RE.search(body))
     ss_hit = bool(_SS_NUMBERED_RE.search(body))
     boe_hit = bool(_BOE_CHAPTER_RE.search(body))
+    pra_principle_hit = bool(_PRA_PRINCIPLE_RE.search(body))
+    fca_prin_alnum_hit = bool(_FCA_PRIN_ALPHANUM_RE.search(body))
+    boe_mps_hit = bool(_BOE_MPS_RE.search(body))
 
     annotated = body
     if fg_hit:
@@ -132,16 +161,34 @@ def _annotate_headings(body: str) -> tuple[str, HeadingStrategy]:
         annotated = _SS_NUMBERED_RE.sub(_ss_repl, annotated)
     if boe_hit:
         annotated = _BOE_CHAPTER_RE.sub(r"# \1 \2", annotated)
+    if pra_principle_hit:
+        annotated = _PRA_PRINCIPLE_RE.sub(r"# \1", annotated)
+    if fca_prin_alnum_hit:
+
+        def _prin_alnum_repl(match: re.Match[str]) -> str:
+            section_number = match.group(1)
+            depth = section_number.count(".") + 1
+            hashes = "#" * min(depth + 1, 6)
+            return f"{hashes} {section_number} "
+
+        annotated = _FCA_PRIN_ALPHANUM_RE.sub(_prin_alnum_repl, annotated)
+    if boe_mps_hit:
+        annotated = _BOE_MPS_RE.sub(r"# \1", annotated)
+
+    # Roll new promoters into their family so HeadingStrategy stays coherent.
+    ss_family_hit = ss_hit or pra_principle_hit
+    fg_family_hit = fg_hit or fca_prin_alnum_hit
+    boe_family_hit = boe_hit or boe_mps_hit
 
     strategy: HeadingStrategy
-    hit_count = sum((fg_hit, ss_hit, boe_hit))
+    hit_count = sum((fg_family_hit, ss_family_hit, boe_family_hit))
     if hit_count == 0:
         strategy = "none"
     elif hit_count > 1:
         strategy = "mixed"
-    elif fg_hit:
+    elif fg_family_hit:
         strategy = "fg_part"
-    elif ss_hit:
+    elif ss_family_hit:
         strategy = "ss_numbered"
     else:
         strategy = "boe_chapter"
