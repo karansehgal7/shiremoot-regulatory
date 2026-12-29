@@ -26,9 +26,9 @@ from __future__ import annotations
 import pytest
 
 from shiremoot_regulatory.normalize.section_ids import (
+    _GRAMMARS,
     KNOWN_DOCUMENT_SLUGS,
     SectionId,
-    _GRAMMARS,
     validate_schema,
 )
 
