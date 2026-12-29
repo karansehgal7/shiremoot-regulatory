@@ -112,7 +112,7 @@ KNOWN_DOCUMENT_SLUGS: frozenset[str] = frozenset(
         # PRA
         "ss1-23",
         "ss2-19",
-    "ss2-21",  # Added in R1 touch extended (29 Dec 2026) -- Outsourcing + TPR
+        "ss2-21",  # Added in R1 touch extended (29 Dec 2026) -- Outsourcing + TPR
         # FCA — the two below MUST remain distinct (see module docstring).
         "fg23-5",  # General Guidance on Proportionality — SYSC 19D remuneration (5 Dec 2023)
         "fg22-5",  # Consumer Duty (Jul 2022)
