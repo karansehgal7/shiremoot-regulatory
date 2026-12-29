@@ -150,8 +150,8 @@ CORPUS_DOCUMENT_TARGETS: list[CorpusDocumentTarget] = [
         version="v2026-04",
         url=(
             "https://www.bankofengland.co.uk/-/media/boe/files/"
-            "prudential-regulation/supervisory-statement/2026/"
-            "ss123-april-2026.pdf"
+            "prudential-regulation/policy-statement/2026/april/"
+            "liaf0126app6.pdf"
         ),
         expected_type="pdf",
     ),
@@ -171,7 +171,7 @@ CORPUS_DOCUMENT_TARGETS: list[CorpusDocumentTarget] = [
         version="v2021-03",
         url=(
             "https://www.bankofengland.co.uk/-/media/boe/files/"
-            "prudential-regulation/supervisory-statement/2021/ss221.pdf"
+            "prudential-regulation/supervisory-statement/2021/ss221-march-21.pdf"
         ),
         expected_type="pdf",
     ),
@@ -179,21 +179,21 @@ CORPUS_DOCUMENT_TARGETS: list[CorpusDocumentTarget] = [
         source="fca",
         document="prin",
         version="v2026-12",
-        url="https://www.handbook.fca.org.uk/handbook/PRIN.pdf",
+        url="https://api-handbook.fca.org.uk/files/sourcebook/PRIN.pdf",
         expected_type="pdf",
     ),
     CorpusDocumentTarget(
         source="fca",
         document="fg23-5",
         version="v2023-12",
-        url="https://www.fca.org.uk/publication/finalised-guidance/fg23-05.pdf",
+        url="https://www.fca.org.uk/publication/finalised-guidance/fg23-5.pdf",
         expected_type="pdf",
     ),
     CorpusDocumentTarget(
         source="fca",
         document="fg22-5",
         version="v2022-07",
-        url="https://www.fca.org.uk/publication/finalised-guidance/fg22-05.pdf",
+        url="https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf",
         expected_type="pdf",
     ),
     CorpusDocumentTarget(
@@ -202,8 +202,9 @@ CORPUS_DOCUMENT_TARGETS: list[CorpusDocumentTarget] = [
         version="v2022-10",
         url=(
             "https://www.eba.europa.eu/sites/default/files/document_library/"
-            "Publications/Guidelines/2022/EBA-GL-2022-14/1046930/"
-            "Final%20Report%20on%20Guidelines%20on%20IRRBB%20and%20CSRBB.pdf"
+            "Publications/Guidelines/2022/"
+            "EBA-GL-2022-14%20GL%20on%20IRRBB%20and%20CSRBB/1041754/"
+            "Guidelines%20on%20IRRBB%20and%20CSRBB.pdf"
         ),
         expected_type="pdf",
     ),
